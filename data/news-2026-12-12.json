@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-12",
+  "bot": "新聞bot",
+  "title": "2026-12-12 香港流感・天氣・醫療朝早摘要",
+  "summary": "天文台今早8時20°C、相對濕度82%，觀塘19°C；京士柏過去一小時平均紫外線指數0.1（低）。08:50更新的今日預報為19–22°C，大致多雲、有一兩陣雨；明日20–24°C，晚上氣溫下降，星期一18–22°C、早晚稍涼。觀塘AQHI於08:30為2（低）。流感【沿用最新周報】：第49周陽性率5.81%、公院入院率0.35／萬人，成人本季重症累計1,059宗（死亡739），均非今日新增數字。醫療【新增】政府建議向愛滋病信託基金注資4,500萬元，仍須申請核准。本地【新增】東涌西站支柱事件，廉署拘捕承建商14名員工；美孚爆炸屬昨日事件的後續報道。國際【更新】AP報道美股週五部分反彈；樟宜旅客資料外洩屬已披露事件的延續報道。未核實到新的文化／消費熱話，沒有將舊消息改日期列作新增。",
+  "forecast_3day": [
+    {
+      "date": "2026-12-12",
+      "label": "今日",
+      "high": 22,
+      "low": 19,
+      "text": "大致多雲，有一兩陣雨。東至東北風4至5級，離岸間中6級，高地達8級。",
+      "source_updated_at": "2026-12-12T08:50:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "date": "2026-12-13",
+      "label": "明日",
+      "high": 24,
+      "low": 20,
+      "text": "大致多雲，有幾陣驟雨，能見度較低。下午部分時間天色明朗，晚上氣溫下降。稍後漸轉北風。",
+      "source_updated_at": "2026-12-12T08:50:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "後日",
+      "high": 22,
+      "low": 18,
+      "text": "短暫時間有陽光，早晚稍涼。北至東北風4至5級。",
+      "source_updated_at": "2026-12-12T08:50:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "weather",
+      "status": "verified_update",
+      "body": "| 項目 | 資料 |\n| --- | --- |\n| 今早實測 | 天文台08:00 **20°C**、相對濕度 **82%**；觀塘 **19°C**、京士柏19°C。實測API於08:02更新。 |\n| 紫外線 | 京士柏過去一小時平均 **0.1（低）**。 |\n| 雨量 | 06:45至07:45，API所列18區最高雨量均為 **0毫米**；這是該一小時雨量，不代表全天沒有下雨。 |\n| 警告 | 08:57查閱官方警告摘要API，回傳空物件，未列出生效警告；回應沒有獨立更新時間，不追溯聲稱08:54的警告狀態。 |\n| 今日預測 | **19–22°C**，大致多雲，有一兩陣雨。東至東北風4至5級，離岸間中6級，高地達8級。預報於08:50更新。 |\n| 展望 | 明日 **20–24°C**，有幾陣驟雨、能見度較低，下午部分時間天色明朗，晚上氣溫下降；星期一 **18–22°C**，短暫時間有陽光，早晚稍涼。 |\n| 資料處理 | 採用今日官方API；不沿用附件的18–22°C，也不採用擷取到的12月8日舊九天預報頁。 |\n| 來源 | [天文台實測API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc)、[九天預報API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc)、[警告摘要API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc)、[06:45天氣稿](https://www.info.gov.hk/gia/wr/202612/12/P2026121200155.htm) |",
+      "data": {
+        "observation_at": "2026-12-12T08:00:00+08:00",
+        "observation_source_updated_at": "2026-12-12T08:02:00+08:00",
+        "hko_temperature_c": 20,
+        "kwun_tong_temperature_c": 19,
+        "hko_relative_humidity_percent": 82,
+        "kings_park_uv_index": 0.1,
+        "uv_risk": "低",
+        "uv_period": "過去一小時平均",
+        "rainfall_period_start": "2026-12-12T06:45:00+08:00",
+        "rainfall_period_end": "2026-12-12T07:45:00+08:00",
+        "kwun_tong_max_rainfall_mm": 0,
+        "warnings_api_response": {},
+        "warnings_checked_at": "2026-12-12T08:57:00+08:00",
+        "warnings_source_updated_at": null,
+        "forecast_source_updated_at": "2026-12-12T08:50:00+08:00"
+      }
+    },
+    {
+      "heading": "aqhi_kwun_tong",
+      "status": "verified_update",
+      "body": "| 項目 | 資料 |\n| --- | --- |\n| 觀塘AQHI | **2（低）**，官方RSS發布時間為今日 **08:30**；已重新核實，並非直接沿用昨日數字。 |\n| 官方分級 | **1–3低／4–6中／7高／8–10甚高／10+嚴重**。 |\n| 其他監測站 | 本版沒有加入未獨立提取核實的其他站數字。 |\n| 來源 | [環保署AQHI](https://www.aqhi.gov.hk/)、[AQHI中文RSS](https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml) |",
+      "data": {
+        "station": "觀塘",
+        "station_type": "一般監測站",
+        "aqhi": 2,
+        "risk": "低",
+        "source_published_at": "2026-12-12T08:30:00+08:00"
+      }
+    },
+    {
+      "heading": "flu",
+      "status": "latest_published_carried_forward",
+      "body": "**【沿用最新已公布周報；非今日新增】** 截至新聞截稿，未核實到12月11日08:00之後的新一期周報或新的官方流感更新。最新可核實的官方英文《COVID-19 & Flu Express》為 **第49周**，於 **12月10日**出版；主要報告期為 **11月29日至12月5日**，部分累計監測截至 **12月9日**。\n\n| 指標 | 最新已公布數字 | 比較／日期 |\n| --- | --- | --- |\n| 呼吸道樣本流感陽性率 | **5.81%**，10,129個樣本中589個陽性 | 前周5.57%；基線4.94%；第49周 |\n| 公院主要診斷為流感的入院率 | **0.35／萬人**，低強度 | 前周0.26；基線0.27；第49周 |\n| 成人流感ICU入院或死亡 | 本季累計 **1,059宗**，其中 **739宗死亡** | 成人18歲或以上；截至12月9日 |\n| 全年齡流感ICU入院或死亡 | 本季累計 **1,088宗**，其中 **743宗死亡** | 與成人數字分開；截至12月9日 |\n| 同期新冠 | 整體活躍程度低；第49周新增核酸陽性檢測 **4宗** | 前周9宗；不等同全港所有感染個案 |\n\n以上數字已由官方英文PDF重新核實，但不能標示為12月12日新增。未取得第49周中文PDF的核實結果，故引用可核實的英文版。來源：[第49周官方英文PDF](https://www.chp.gov.hk/files/pdf/covid_flux_week49_10_12_2026_eng.pdf)、[季節性流感專頁](https://www.chp.gov.hk/tc/features/14843.html)。",
+      "data": {
+        "report_week": 49,
+        "report_published_date": "2026-12-10",
+        "reporting_period_start": "2026-11-29",
+        "reporting_period_end": "2026-12-05",
+        "cumulative_data_as_of": "2026-12-09",
+        "influenza_test_positivity_percent": 5.81,
+        "influenza_test_samples": 10129,
+        "influenza_positive_samples": 589,
+        "hospital_admission_rate_per_10000": 0.35,
+        "adult_severe_cases_season_cumulative": 1059,
+        "adult_deaths_season_cumulative": 739,
+        "all_age_severe_cases_season_cumulative": 1088,
+        "all_age_deaths_season_cumulative": 743,
+        "covid_positive_nucleic_acid_tests_week": 4,
+        "new_update_verified_in_news_window": false
+      }
+    },
+    {
+      "heading": "medical",
+      "status": "partial_verified_updates",
+      "body": "### 醫療／公共衞生\n\n| 標記 | 項目 | 核實情況 |\n| --- | --- | --- |\n| **新增** | 建議向愛滋病信託基金注資 **4,500萬元** | 醫務衞生局副局長12月11日11:22的官方發言，尋求委員支持於2027/28年度注資，讓基金在其後五個年度繼續向合資格受助人發放特惠補助金。**屬建議，未可寫成已獲核准。** 截至2026年4月30日基金結餘1,310萬元，估計每年補助金支出約900萬元。[政府公報全文](https://www.info.gov.hk/gia/general/202612/11/P2026121100302.htm) |\n\n**【延續安排；非今日新公告】** 衞生防護中心疫苗資訊頁（12月9日版本）說明新冠疫苗預約於12月11日中午恢復、12月14日起接種。這是已公布安排，不列為今日新增，也不聲稱已查驗即時預約供應。[官方疫苗資訊](https://www.chp.gov.hk/en/features/106934.html)\n\n**學術論文：** 本版沒有新增或重新核實論文，不把附件的五篇論文重新標作今日新增。所查新聞索引部分內容未能擷取，不能據此斷言沒有其他醫療新聞。",
+      "items": [
+        {
+          "label": "新增",
+          "title": "政府建議向愛滋病信託基金注資4,500萬元",
+          "published_at": "2026-12-11T11:22:00+08:00",
+          "source_url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100302.htm",
+          "verification_status": "verified",
+          "decision_status": "proposed_not_confirmed_approved"
+        },
+        {
+          "label": "延續安排／非新增",
+          "title": "新冠疫苗預約及12月14日起接種的已公布安排",
+          "published_at": "2026-12-09",
+          "source_url": "https://www.chp.gov.hk/en/features/106934.html",
+          "verification_status": "verified_older_announcement",
+          "live_booking_availability_checked": false
+        }
+      ]
+    },
+    {
+      "heading": "hk_news",
+      "status": "partial_verified_updates",
+      "body": "- **【新增】東涌西站支柱欠妥及違規填補事件：** 港台12月11日12:58報道，廉署拘捕總承建商14名員工，涉嫌工程造假、貪污及使用載有虛假資料的文件等。屋宇署稱臨時支撐仍在，現階段支柱情況對車站結構安全無影響；6支抽查柱中4支曾修補，其中1支涉及包括發泡膠的不當物料，另外3支填補物料待調查。所有指控均屬報道中的涉嫌事項。[港台全文](https://news.rthk.hk/rthk/ch/component/k2/1881155-20261211.htm)\n- **【後續報道；事件已列昨日摘要】美孚新邨疑似石油氣爆炸：** 港台12月11日10:54報道，事故約於當日06:00發生；一名女子大面積燒傷、另一名男子左手及大腿燒傷，兩人送瑪嘉烈醫院，約50名居民疏散。不是12月12日新發生事故。[港台英文全文](https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/en/component/k2/1881137-20261211.htm?spTabChangeable=0)\n\n中小企AI掃描節目頁雖列12月11日，但未載發布時分；內容未列作本版新增。所查政府即日公報索引回傳較舊日期，因此本版不宣稱涵蓋全部本地新聞。",
+      "items": [
+        {
+          "label": "新增",
+          "title": "東涌西站支柱事件：廉署拘捕承建商14名員工",
+          "published_at": "2026-12-11T12:58:00+08:00",
+          "source_url": "https://news.rthk.hk/rthk/ch/component/k2/1881155-20261211.htm",
+          "verification_status": "verified"
+        },
+        {
+          "label": "後續／非新事件",
+          "title": "美孚新邨疑似石油氣爆炸兩人受傷",
+          "published_at": "2026-12-11T10:54:00+08:00",
+          "event_date": "2026-12-11",
+          "source_url": "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/en/component/k2/1881137-20261211.htm?spTabChangeable=0",
+          "verification_status": "verified"
+        }
+      ]
+    },
+    {
+      "heading": "world_news",
+      "status": "partial_verified_reporting",
+      "body": "- **【更新】美股週五部分反彈：** AP全文報道標普500升0.3%、納指升1.1%，道指跌0.3%，顯示前一交易日大跌後部分回穩，不能再把昨日大跌描述成最新收市情況。資料指12月11日美國交易日。AP全文擷取未顯示絕對更新時間；搜尋結果所示更新時間為12月11日13:47 PST，即香港12月12日05:47，時間證據層級另有註明。[AP全文](https://apnews.com/article/stocks-markets-inflation-nvidia-oil-rates-c7c4583ff8491399ed73805531756146)\n- **【延續報道；非新事故】樟宜機場約170萬名乘客資料外洩：** BBC全文確認涉及航班訂位及護照資訊；機場稱信用卡／銀行資料未外洩，關鍵系統未受影響、航班運作正常。事件12月6日被發現、12月10日已披露。BBC頁面只列相對發布時間，未能核實精確時刻，不列為今日新發生事故。[BBC全文](https://www.bbc.com/news/articles/cmde1j27l2r8o)\n\n中美貿易休戰延長的已核實Reuters報道日期為12月10日，本版未核實到其後新決定；以色列相關Reuters全文未能取得，故不重列未核實更新。",
+      "items": [
+        {
+          "label": "更新",
+          "title": "AP：美股在前一交易日大跌後部分回穩",
+          "published_at": null,
+          "reported_update_at": "2026-12-12T05:47:00+08:00",
+          "timestamp_evidence": "搜尋結果顯示2026-12-11 13:47 PST；已讀全文支持報道內容，但全文擷取未顯示絕對時間。",
+          "market_session_date": "2026-12-11",
+          "sp500_change_percent": 0.3,
+          "nasdaq_change_percent": 1.1,
+          "dow_change_percent": -0.3,
+          "source_url": "https://apnews.com/article/stocks-markets-inflation-nvidia-oil-rates-c7c4583ff8491399ed73805531756146",
+          "verification_status": "content_verified_exact_timestamp_not_verified_in_full_text"
+        },
+        {
+          "label": "延續／非新事故",
+          "title": "BBC：樟宜機場乘客資料外洩",
+          "published_at": null,
+          "timestamp_evidence": "頁面只顯示10 hours ago，未據此填入推算的精確時間。",
+          "event_detected_date": "2026-12-06",
+          "event_disclosed_date": "2026-12-10",
+          "affected_passengers_approx": 1700000,
+          "source_url": "https://www.bbc.com/news/articles/cmde1j27l2r8o",
+          "verification_status": "content_verified_publication_time_uncertain"
+        }
+      ]
+    },
+    {
+      "heading": "trending",
+      "status": "no_verified_update",
+      "body": "**未核實到本次新聞時窗內的新文化／科技消費熱話；不等同沒有其他消息。**\n\n- 港台王仁曼離世報道發布於12月10日18:49，早於本次時窗，並已在附件出現，不重列為新增。[港台](https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1881061-20261210.htm)\n- 消委會47款5G手機測試可在官方2026.12期頁面核實，但頁面未載實際發布日，不能確定是否本次時窗內新上架，因此不標為今日新增。[消委會](https://www.consumer.org.hk/tc/article/2612-mobile-phones)\n\n沒有以未核實的社交熱度或昨日金融數字填補本欄。",
+      "items": []
+    }
+  ],
+  "links": [
+    {
+      "label": "天文台今日實測資料API",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc"
+    },
+    {
+      "label": "天文台最新九天天氣預報API",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "label": "天文台警告摘要API",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc"
+    },
+    {
+      "label": "12月12日06:45天文台天氣稿",
+      "url": "https://www.info.gov.hk/gia/wr/202612/12/P2026121200155.htm"
+    },
+    {
+      "label": "觀塘AQHI官方RSS",
+      "url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml"
+    },
+    {
+      "label": "第49周流感速遞官方英文PDF，12月10日出版",
+      "url": "https://www.chp.gov.hk/files/pdf/covid_flux_week49_10_12_2026_eng.pdf"
+    },
+    {
+      "label": "愛滋病信託基金注資建議官方發言",
+      "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100302.htm"
+    },
+    {
+      "label": "新冠疫苗已公布安排",
+      "url": "https://www.chp.gov.hk/en/features/106934.html"
+    },
+    {
+      "label": "港台：東涌西站支柱事件",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1881155-20261211.htm"
+    },
+    {
+      "label": "港台：美孚新邨爆炸後續報道",
+      "url": "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/en/component/k2/1881137-20261211.htm?spTabChangeable=0"
+    },
+    {
+      "label": "AP：美股部分回穩",
+      "url": "https://apnews.com/article/stocks-markets-inflation-nvidia-oil-rates-c7c4583ff8491399ed73805531756146"
+    },
+    {
+      "label": "BBC：樟宜乘客資料外洩延續報道",
+      "url": "https://www.bbc.com/news/articles/cmde1j27l2r8o"
+    },
+    {
+      "label": "消委會47款5G手機評測，實際發布日未核實",
+      "url": "https://www.consumer.org.hk/tc/article/2612-mobile-phones"
+    }
+  ],
+  "metadata": {
+    "timezone": "Asia/Hong_Kong",
+    "news_window_start": "2026-12-11T08:00:00+08:00",
+    "news_cutoff_at": "2026-12-12T08:54:00+08:00",
+    "supplementary_weather_checked_at": "2026-12-12T08:57:00+08:00",
+    "based_on_file": "news-2026-12-11.json",
+    "format_note": "保留原檔的date、bot、title、summary、forecast_3day、sections、links欄位；另外加入來源時間、結構化數據與核實狀態。",
+    "label_definitions": {
+      "新增": "已核實於本次新聞時窗內發布、且未列於附件的消息；不代表事件必然於12月12日發生。",
+      "更新": "已核實對附件所列主題有新的報道或數據。",
+      "沿用": "最新可核實的已公布資料，並非時窗內新發布。",
+      "延續": "已披露事件或既有安排的後續資訊，不列為新事故。"
+    },
+    "verification_policy": "正文事實以可讀來源全文或官方API核實。無法核實的即時數字、時間或新聞不猜填；搜尋結果提供的時間若未獲全文支持，另行標註。",
+    "limitations": [
+      "部分官方動態新聞索引無法完整擷取，本版是已核實摘要，不宣稱涵蓋所有當日新聞。",
+      "觀測、預報、AQHI和周報有不同資料時點，不能視為同一分鐘的同步數據。",
+      "官方警告摘要在08:57查閱時未列警告，但回應沒有獨立更新時間；不追溯08:54狀態。",
+      "流感周報不是今日新增；未核實到第49周中文版，引用已核實英文版。",
+      "AP絕對更新時間只有搜尋結果支持；BBC只有相對發布時間。兩者均已核實全文內容，但沒有把不確定時間偽裝成精確時間。",
+      "附件的五篇論文、以色列相關消息及其他未取得全文的更新未重新標為今日新增。"
+    ]
+  }
+}
