@@ -55,8 +55,164 @@
       </div>
       <span class="meta" id="page-meta"></span>
     </div>
+    <div id="upload-banner" class="upload-banner" hidden>
+      <p id="upload-banner-text"></p>
+      <button type="button" id="upload-revert">返去已發佈新聞</button>
+    </div>
     <div id="report"></div>
     <footer>新聞bot · 讀取 <code>data/news-YYYY-MM-DD.json</code></footer>
+    <div class="manual-tools">
+      <details class="manual-box" id="manual-upload">
+        <summary>手動上載 JSON（唔會發佈，只喺呢個瀏覽器）</summary>
+        <div class="manual-box-body">
+          <p class="manual-note">揀一個 <code>.json</code> 檔、拖入嚟，或者貼上 JSON，就會用而家呢個版面顯示。要係有效 JSON，格式同每日新聞檔一樣，唔好加註解。</p>
+          <p class="manual-note"><strong>只會喺呢個瀏覽器出現，唔會寫入 GitHub，其他人睇唔到。</strong>重新載入或者轉日期，會返去已發佈嘅新聞。</p>
+          <div class="upload-drop" id="upload-drop" role="group" aria-label="拖入或揀 JSON 檔">
+            <input class="upload-file-input" id="upload-file" type="file" accept="application/json,.json" aria-label="揀 JSON 檔" />
+            <p class="upload-drop-hint">拖入 <code>.json</code>，或者 <button type="button" class="manual-btn manual-btn-inline" id="upload-browse">揀檔</button></p>
+          </div>
+          <label class="upload-label" for="upload-paste">或者貼上 JSON</label>
+          <textarea id="upload-paste" class="upload-paste" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"date":"YYYY-MM-DD","title":"…","summary":"…","sections":[]}'></textarea>
+          <div class="manual-actions">
+            <button type="button" class="manual-btn" id="upload-apply">顯示貼上嘅 JSON</button>
+            <span class="manual-status" id="upload-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+      <details class="manual-box" id="json-template">
+        <summary>JSON 模版</summary>
+        <div class="manual-box-body">
+          <p class="manual-note">複製下面 JSON，改完再喺上面上載，或者存成 <code>data/news-YYYY-MM-DD.json</code>。頁面會讀 <code>date</code>、<code>bot</code>、<code>title</code>、<code>summary</code>、<code>forecast_3day</code>（<code>date</code>、<code>label</code>、<code>high</code>、<code>low</code>、<code>text</code>）、<code>sections</code> 的 <code>heading</code> 同 <code>body</code>、<code>links</code> 的 <code>label</code> 同 <code>url</code>。<code>weather</code> 表格要有「氣溫」「濕度」，<code>aqhi_kwun_tong</code> 表格要有「觀塘 AQHI」，先至顯示三個大數字。預報 <code>text</code> 大約只顯示 24 字。</p>
+          <p class="manual-note">標明「可選」的欄位可刪：<code>fields</code>（有填就覆蓋抽出嚟的氣溫、濕度、AQHI）、<code>metadata</code>、預報的 <code>source_updated_at</code>／<code>source_url</code>、小節的 <code>status</code>／<code>data</code>／<code>items</code>。<code>_註</code> 可刪。呢個模版係佔位字，唔係某一日嘅新聞。</p>
+          <div class="manual-actions">
+            <button type="button" class="manual-btn" id="json-template-copy">複製 JSON</button>
+            <span class="manual-status" id="json-template-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre class="json-template-code" id="json-template-code" tabindex="0"><code id="json-template-text">{
+  "_註": "存成 data/news-YYYY-MM-DD.json。頁面會顯示 date、bot、title、summary、forecast_3day（date、label、high、low、text）、sections 的 heading 同 body、links 的 label 同 url。寫住「可選」的欄位可刪，頁面唔顯示。high、low、fields 請填數字，null 代表未有。weather 同 aqhi_kwun_tong 的表格要保留「氣溫」「濕度」「觀塘 AQHI」。呢行 _註 可刪。",
+  "date": "YYYY-MM-DD",
+  "bot": "新聞bot",
+  "title": "YYYY-MM-DD 香港流感・天氣・醫療朝早摘要",
+  "summary": "（一段朝早摘要。正文表格有數字時以表格為準。）",
+  "forecast_3day": [
+    {
+      "date": "YYYY-MM-DD",
+      "label": "今日",
+      "high": null,
+      "low": null,
+      "text": "（短句）",
+      "source_updated_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+      "source_url": "可選：https://"
+    },
+    {
+      "date": "YYYY-MM-DD",
+      "label": "明日",
+      "high": null,
+      "low": null,
+      "text": "（短句）",
+      "source_updated_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+      "source_url": "可選：https://"
+    },
+    {
+      "date": "YYYY-MM-DD",
+      "label": "後日",
+      "high": null,
+      "low": null,
+      "text": "（短句）",
+      "source_updated_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+      "source_url": "可選：https://"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "weather",
+      "status": "可選：例如 verified_update",
+      "body": "| 項目 | 內容 |\n| --- | --- |\n| 氣溫 | （填 °C） |\n| 相對濕度 | （填 %） |\n| 今日預測 | （短句） |\n| 來源 | [來源名稱](https://) |",
+      "data": {
+        "_可選": "頁面唔顯示。可改成當日結構化天氣，例如 hko_temperature_c。"
+      }
+    },
+    {
+      "heading": "aqhi_kwun_tong",
+      "status": "可選：例如 verified_update",
+      "body": "| 項目 | 內容 |\n| --- | --- |\n| 觀塘 AQHI | **（填數字）**（低／中／高） |\n| 來源 | [環保署 AQHI](https://www.aqhi.gov.hk/) |",
+      "data": {
+        "_可選": "頁面唔顯示。可改成 aqhi、risk、source_published_at。"
+      }
+    },
+    {
+      "heading": "flu",
+      "status": "可選：例如 latest_published_carried_forward",
+      "body": "（流感摘要。可用 **粗體**、[連結文字](https://) 同表格。）",
+      "data": {
+        "_可選": "頁面唔顯示。"
+      }
+    },
+    {
+      "heading": "medical",
+      "status": "可選：例如 partial_verified_updates",
+      "body": "（醫療摘要。有 items 就唔使再加 data，頁面都只顯示 body。）",
+      "items": [
+        {
+          "_可選": "頁面唔顯示。",
+          "label": "可選",
+          "title": "（標題）",
+          "published_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+          "source_url": "可選：https://",
+          "verification_status": "可選"
+        }
+      ]
+    },
+    {
+      "heading": "hk_news",
+      "status": "可選",
+      "body": "（本地新聞。可用清單同連結。）"
+    },
+    {
+      "heading": "world_news",
+      "status": "可選",
+      "body": "（國際新聞。）"
+    },
+    {
+      "heading": "trending",
+      "status": "可選",
+      "body": "（熱話。）"
+    }
+  ],
+  "links": [
+    {
+      "label": "（連結名稱）",
+      "url": "https://"
+    }
+  ],
+  "fields": {
+    "_可選": "有填就覆蓋從正文抽出的氣溫、濕度、觀塘 AQHI。請填數字，null 代表唔覆蓋。",
+    "temperature": null,
+    "humidity": null,
+    "aqhi": null
+  },
+  "metadata": {
+    "_可選": "頁面唔顯示。",
+    "timezone": "Asia/Hong_Kong",
+    "news_window_start": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+    "news_cutoff_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+    "supplementary_weather_checked_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+    "weather_forecast_source_updated_at": "可選：YYYY-MM-DDTHH:MM:SS+08:00",
+    "based_on_file": "可選：news-YYYY-MM-DD.json",
+    "format_note": "可選",
+    "label_definitions": {
+      "新增": "可選：點樣先叫新增。"
+    },
+    "verification_policy": "可選",
+    "limitations": [
+      "可選"
+    ]
+  }
+}
+</code></pre>
+        </div>
+      </details>
+    </div>
   </div>
   <script src="js/app.js"></script>
   <script>DailyDash.initPage("news");</script>

@@ -531,3 +531,186 @@ a.open-browser:hover {
   .forecast-temps { margin: 0; }
   .forecast-text { text-align: right; }
 }
+
+/* Manual JSON template and browser-only upload. Hidden until opened. */
+.upload-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: rgba(126, 182, 230, 0.12);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.upload-banner[hidden] { display: none !important; }
+.upload-banner p { flex: 1 1 16rem; margin: 0; }
+.manual-tools {
+  margin-top: 1.25rem;
+  max-width: 100%;
+}
+.manual-box {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  max-width: 100%;
+}
+.manual-box summary {
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+.manual-box summary:hover { color: var(--accent); }
+.manual-box.is-dragover {
+  border-color: var(--accent);
+}
+.manual-box.is-dragover > summary { color: var(--accent); }
+.manual-box-body { padding: 0 1rem 1rem; }
+.manual-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0 0 0.65rem;
+}
+.manual-note strong,
+.manual-note code { color: var(--text); }
+.manual-note code { font-size: 0.86em; }
+.manual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.65rem;
+}
+.manual-btn {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.manual-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.manual-btn:active { transform: scale(0.96); }
+.manual-btn:focus-visible,
+.manual-box summary:focus-visible,
+.upload-drop:focus-visible,
+.json-template-code:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.manual-btn-inline {
+  margin: 0 0.15rem;
+  padding: 0.28rem 0.7rem;
+  vertical-align: baseline;
+}
+.manual-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.manual-status.is-ok { color: var(--accent2); }
+.manual-status.is-err { color: var(--high); }
+.upload-drop {
+  position: relative;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 0.75rem;
+  text-align: center;
+  background: var(--bg);
+  color: var(--muted);
+}
+.upload-drop.is-dragover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--surface2);
+}
+.upload-drop-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.upload-drop-hint code { color: var(--text); }
+.upload-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.upload-label {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.upload-paste {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 7.5rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.7rem;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color-scheme: dark;
+}
+.json-template-code {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.8rem;
+  max-width: 100%;
+  max-height: min(24rem, 70vh);
+  overflow: auto;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  tab-size: 2;
+}
+:root[data-theme="light"] .upload-banner {
+  background: rgba(21, 90, 156, 0.08);
+}
+:root[data-theme="light"] .upload-paste {
+  color-scheme: light;
+}
+@media (max-width: 520px) {
+  .manual-box summary,
+  .manual-box-body { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .manual-box summary { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .upload-banner { padding: 0.65rem 0.7rem; }
+  .json-template-code { font-size: 0.72rem; padding: 0.6rem 0.55rem; }
+  .upload-paste { font-size: 0.75rem; }
+}
