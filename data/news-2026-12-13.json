@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-13",
+  "bot": "新聞bot",
+  "title": "2026-12-13 香港流感・天氣・醫療朝早摘要",
+  "summary": "今早9時天文台23°C、相對濕度93%，觀塘22°C；京士柏過去一小時平均紫外線0.2（低）。天文台09:20發出雷暴警告，有效至11:30，預料局部地區有狂風雷暴；09:25預報今日20–24°C，日間部分地區雨勢較大，晚上氣溫下降。觀塘AQHI於08:30為3（低）。流感【沿用最新已核實周報】：12月10日發布的第49周陽性率5.81%、公院入院率0.35／萬人，成人本季重症累計1,059宗（死亡739），並非今日新增數字。醫療【新增報道】第一層新藥審批制度首宗審批或於數月內出現，屬局長預期，並非已有新藥獲批。本地【新增報道】實惠及AXA資料事故，事故發現日期較早，不寫成今日新發生。國際新增可讀報道涉及塞爾維亞爆炸、也門及朝鮮表態，但精確發布時間未核實；保留來源歸屬，不標為已確認窗口內新增。文化／消費熱話未核實到窗口內更新。",
+  "forecast_3day": [
+    {
+      "date": "2026-12-13",
+      "label": "今日",
+      "high": 24,
+      "low": 20,
+      "text": "大致多雲，間中有驟雨。日間部分地區雨勢較大及有狂風雷暴。晚上氣溫下降。東風4至5級，初時離岸間中6級，高地達7級，稍後漸轉北風4級。",
+      "source_updated_at": "2026-12-13T09:25:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "明日",
+      "high": 23,
+      "low": 18,
+      "text": "大致多雲，早晚稍涼，日間部分時間有陽光。北至東北風4至5級。",
+      "source_updated_at": "2026-12-13T09:25:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "後日",
+      "high": 21,
+      "low": 18,
+      "text": "大致多雲，早晚稍涼及有一兩陣微雨，日間部分時間天色明朗。東至東北風5級，離岸及高地間中6級。",
+      "source_updated_at": "2026-12-13T09:25:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "weather",
+      "status": "verified_update",
+      "body": "| 項目 | 最新已核實資料 |\n| --- | --- |\n| 今早實測 | 天文台 **09:00為23°C**、相對濕度 **93%**；觀塘 **22°C**、京士柏22°C。實測API於09:21更新。 |\n| 午夜至9時最低氣溫 | 天文台 **21.7°C**。 |\n| 紫外線 | 京士柏過去一小時平均 **0.2（低）**。 |\n| 雨量 | **07:45至08:45**：離島區最高19毫米、荃灣9毫米、屯門及元朗5毫米；觀塘0毫米。只代表該一小時，不代表全天雨量。 |\n| 生效警告 | **雷暴警告：09:20發出，有效至11:30。** 預料香港局部地區有狂風雷暴；查閱時官方警告摘要列出此項警告。 |\n| 特別天氣提示 | 高空擾動相關驟雨在珠江口至廣東西部沿岸持續發展，預料未來數小時本港部分地區雨勢較大，市民應留意天氣變化。 |\n| 今日預測 | **20–24°C**，大致多雲，間中有驟雨，日間部分地區雨勢較大及有狂風雷暴，晚上氣溫下降。東風4至5級，初時離岸間中6級、高地達7級，稍後漸轉北風4級。預報09:25更新。 |\n| 展望 | 明日 **18–23°C**，早晚稍涼，日間部分時間有陽光；星期二 **18–21°C**，早晚稍涼及有一兩陣微雨。 |\n| 來源 | [天文台實測API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc)、[九天預報API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc)、[官方警告摘要](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc) |\n\n**資料處理：** 首輪擷取曾回傳12月9至10日舊API內容，未採用作即時數據；09:28補查取得上述今日有效API回應，取代較早07:00觀測及08:00預報。",
+      "data": {
+        "observation_at": "2026-12-13T09:00:00+08:00",
+        "observation_source_updated_at": "2026-12-13T09:21:00+08:00",
+        "hko_temperature_c": 23,
+        "kwun_tong_temperature_c": 22,
+        "hko_relative_humidity_percent": 93,
+        "hko_min_temperature_midnight_to_0900_c": 21.7,
+        "kings_park_uv_index": 0.2,
+        "uv_risk": "低",
+        "uv_period": "過去一小時平均",
+        "rainfall_period_start": "2026-12-13T07:45:00+08:00",
+        "rainfall_period_end": "2026-12-13T08:45:00+08:00",
+        "kwun_tong_max_rainfall_mm": 0,
+        "islands_max_rainfall_mm": 19,
+        "tsuen_wan_max_rainfall_mm": 9,
+        "tuen_mun_max_rainfall_mm": 5,
+        "yuen_long_max_rainfall_mm": 5,
+        "warnings": [
+          {
+            "name": "雷暴警告",
+            "code": "WTS",
+            "action_code": "ISSUE",
+            "issued_at": "2026-12-13T09:20:00+08:00",
+            "expires_at": "2026-12-13T11:30:00+08:00",
+            "source_updated_at": "2026-12-13T09:20:00+08:00",
+            "status_at_check": "active"
+          }
+        ],
+        "warnings_checked_at": "2026-12-13T09:28:00+08:00",
+        "forecast_source_updated_at": "2026-12-13T09:25:00+08:00"
+      }
+    },
+    {
+      "heading": "aqhi_kwun_tong",
+      "status": "verified_update",
+      "body": "| 項目 | 資料 |\n| --- | --- |\n| 觀塘AQHI | **3（低）**，環保署官方中文RSS觀塘一般監測站條目發布時間為 **12月13日08:30**。 |\n| 與上一版對照 | 上一版12月12日08:30為2；今版08:30為3，兩者均屬低風險。這是兩個指定時點的對照，不代表全天趨勢。 |\n| 官方分級 | **1–3低／4–6中／7高／8–10甚高／10+嚴重**。 |\n| 來源 | [環保署AQHI中文RSS](https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml) |\n\n官方入口頁及月度CSV擷取內容較舊，本版以當日RSS條目為讀數依據；不將入口頁較舊資料混作今日讀數。",
+      "data": {
+        "station": "觀塘",
+        "station_type": "一般監測站",
+        "aqhi": 3,
+        "risk": "低",
+        "source_published_at": "2026-12-13T08:30:00+08:00",
+        "source_url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml",
+        "previous_reference": {
+          "aqhi": 2,
+          "source_published_at": "2026-12-12T08:30:00+08:00"
+        }
+      }
+    },
+    {
+      "heading": "flu",
+      "status": "latest_published_carried_forward",
+      "body": "**【沿用最新已核實周報；非今日新增】** 最新可核實的官方《2019冠狀病毒病及流感速遞》為 **第49周**，於 **12月10日**發布，報告期 **11月29日至12月5日**；累計嚴重個案數據截至 **12月9日**。本次已讀取中文及英文版PDF核實，暫未核實到更近期周報。\n\n| 指標 | 最新已公布數字 | 數據期／說明 |\n| --- | --- | --- |\n| 流感樣本陽性率 | **5.81%**，589／10,129個樣本 | 第49周；基線4.94%，前周5.57% |\n| 公院主要診斷為流感的入院率 | **0.35／萬人** | 第49周；前周0.26，基線0.27 |\n| 成人本季嚴重個案／死亡 | **1,059宗／739宗** | 成人流感ICU入院或死亡；截至12月9日 |\n| 全年齡本季嚴重個案／死亡 | **1,088宗／743宗** | 與成人數字分開；截至12月9日 |\n| 同期新冠 | 整體活躍程度低；第49周新增核酸陽性檢測 **4宗** | 前周9宗；不等同全港全部感染個案 |\n\n**公告核查：** 本次搜尋及所讀官方流感新聞稿列表未識別到新聞窗口內的新嚴重或死亡公告。列表未標自身更新時間、周報索引擷取不完整，故不作「絕對沒有新公告／新周報」結論。\n\n來源：[第49周中文PDF](https://www.chp.gov.hk/files/pdf/covid_flux_week49_10_12_2026_chi.pdf)、[英文PDF](https://www.chp.gov.hk/files/pdf/covid_flux_week49_10_12_2026_eng.pdf)、[CHP流感新聞稿列表](https://www.chp.gov.hk/en/miniweb/press_release/568.html)。",
+      "data": {
+        "report_week": 49,
+        "report_published_date": "2026-12-10",
+        "reporting_period_start": "2026-11-29",
+        "reporting_period_end": "2026-12-05",
+        "cumulative_data_as_of": "2026-12-09",
+        "influenza_test_positivity_percent": 5.81,
+        "influenza_test_samples": 10129,
+        "influenza_positive_samples": 589,
+        "influenza_baseline_percent": 4.94,
+        "hospital_admission_rate_per_10000": 0.35,
+        "hospital_admission_baseline_per_10000": 0.27,
+        "adult_severe_cases_season_cumulative": 1059,
+        "adult_deaths_season_cumulative": 739,
+        "all_age_severe_cases_season_cumulative": 1088,
+        "all_age_deaths_season_cumulative": 743,
+        "covid_positive_nucleic_acid_tests_week": 4,
+        "newer_weekly_report_verified": false,
+        "new_update_verified_in_news_window": false,
+        "chinese_report_reverified": true
+      }
+    },
+    {
+      "heading": "medical",
+      "status": "partial_verified_updates",
+      "body": "### 醫療／公共衞生\n\n- **【新增報道】第一層新藥審批制度首宗審批或數月內出現：** 港台 **12月12日12:31** 報道，醫務衞生局局長盧寵茂表示，香港藥物及醫療器械監督管理中心的第一層審批制度首宗審批可能於未來數月出現。制度分階段推行，現時涵蓋已在港註冊化學藥物的新用途及新劑型，目標 **2030年** 涵蓋所有藥物。屬局長預期時程，不代表已有新藥獲批。[港台全文](https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/en/component/k2/1881264-20261212.htm)\n- **【延續安排；非新增】新冠疫苗：** 衞生防護中心 **12月9日版本** 資訊頁列明，12歲或以上人士新一批XFG疫苗由 **12月14日** 起接種，預約服務於 **12月11日中午** 恢復。本次未見該頁其後更新，不將既有安排列作今日新增，亦未查驗即時預約供應。[官方資訊頁](https://www.chp.gov.hk/en/features/106934.html)\n\n部分官方動態新聞索引未能完整擷取，因此本欄不宣稱涵蓋所有醫療公告。今日沒有新增或重新核實學術論文。",
+      "items": [
+        {
+          "label": "新增報道",
+          "title": "第一層新藥審批制度首宗審批或數月內出現",
+          "published_at": "2026-12-12T12:31:00+08:00",
+          "data_as_of": "2026-12-12",
+          "source_url": "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/en/component/k2/1881264-20261212.htm",
+          "verification_status": "verified_full_text_and_publication_time",
+          "decision_status": "expected_timeline_not_approval_already_granted",
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "label": "延續安排／非新增",
+          "title": "新一批新冠疫苗12月14日起供12歲或以上人士接種",
+          "published_at": "2026-12-09",
+          "source_url": "https://www.chp.gov.hk/en/features/106934.html",
+          "verification_status": "verified_older_announcement",
+          "vaccination_start_date": "2026-12-14",
+          "booking_resumed_at": "2026-12-11T12:00:00+08:00",
+          "live_booking_availability_checked": false,
+          "new_in_window": false,
+          "new_vs_previous": false
+        }
+      ]
+    },
+    {
+      "heading": "hk_news",
+      "status": "partial_verified_updates",
+      "body": "### 本地時事\n\n- **【新增報道；非今日新事故】實惠集團及Pricerite Home資料事故：** 港台中文報道發布於 **12月12日16:59**，英文綜合報道於 **19:15** 發布。私隱專員公署 **11月18日** 接獲實惠集團通報；集團 **11月9日** 發現會員帳戶資料疑遭入侵及未經授權更改，近 **134萬名會員** 的姓名、電郵及會員編號可能受影響，另有 **18人** 的電話及地址可能受影響。公署亦於 **11月9日** 接獲Pricerite Home事故通報，可能涉及姓名、電話、地址及購物紀錄；受影響人數及起因未確定。公署已按機制調查兩宗事故。[港台中文](https://news.rthk.hk/rthk/ch/component/k2/1881284-20261212.htm)\n- **【新增報道；事故早於窗口】AXA資料事故：** 港台 **12月12日19:15** 英文報道，AXA **12月8日** 發現資訊保安事故，部分香港及澳門客戶及相關理財顧問的個人資料遭未經授權存取。AXA稱已暫停受影響功能並通知監管機構，客戶服務正常。報道未披露受影響人數，不猜填。[港台英文全文](https://news.rthk.hk/rthk/en/component/k2/1881283-20261212.htm?spTabChangeable=0)\n\n**東涌西站／美孚爆炸：** 本次未取得新聞窗口內可核實的新進展全文，不將上一版內容重列為新增。部分即時新聞索引擷取結果滯後，本欄不代表完整清單。",
+      "items": [
+        {
+          "label": "新增報道／非今日新事故",
+          "title": "實惠集團及Pricerite Home資料事故通報",
+          "published_at": "2026-12-12T16:59:00+08:00",
+          "source_url": "https://news.rthk.hk/rthk/ch/component/k2/1881284-20261212.htm",
+          "verification_status": "verified_full_text_potential_impact_wording_retained",
+          "incident_discovered_date": "2026-11-09",
+          "group_privacy_commissioner_notified_date": "2026-11-18",
+          "home_privacy_commissioner_notified_date": "2026-11-09",
+          "reported_potentially_affected_members": "近134萬",
+          "additional_members_phone_address_possibly_affected": 18,
+          "pricerite_home_affected_people_count": null,
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "label": "新增報道／事故早於窗口",
+          "title": "AXA披露香港及澳門客戶資料的資訊保安事故",
+          "published_at": "2026-12-12T19:15:00+08:00",
+          "source_url": "https://news.rthk.hk/rthk/en/component/k2/1881283-20261212.htm?spTabChangeable=0",
+          "verification_status": "verified_full_text",
+          "incident_discovered_date": "2026-12-08",
+          "affected_people_count": null,
+          "new_in_window": true,
+          "new_vs_previous": true
+        }
+      ]
+    },
+    {
+      "heading": "world_news",
+      "status": "content_verified_publication_time_uncertain",
+      "body": "### 國際最新可讀報道：精確發布時間未核實\n\n以下內容已讀取Reuters全文，但頁面只提供相對發布時間或文內日期，無法確認精確發布時刻是否落在本次新聞窗口。故列作最新可讀報道、保留時間限制，不標為已核實窗口內新增。\n\n- **塞爾維亞爆炸事故：** Reuters報道，貝爾格萊德附近巴里奇一處炸藥廠 **12月12日** 發生連串爆炸，造成 **11人死亡、逾1,700人求醫**；事故原因仍待調查。[Reuters全文](https://www.reuters.com/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/)\n- **也門薩達空襲傷亡報告：** Reuters引述胡塞控制的薩巴通訊社稱，空襲拘留設施造成至少 **55死、27傷**；沙特方面稱正查詢。**Reuters未能獨立核實該傷亡報告**，本版不將消息來源聲稱當作已證實傷亡。[Reuters全文](https://www.reuters.com/world/middle-east/houthi-run-media-says-55-killed-saudi-strikes-yemens-saada-2026-12-12/)\n- **胡塞聲稱攻擊沙特目標：** Reuters引述胡塞軍方發言人稱，周六進行五項行動，涉及吉達港及東西輸油管道泵站；沙特未即時評論。這是武裝組織聲稱，未核實損害情況。[Reuters全文](https://www.reuters.com/world/middle-east/yemens-houthis-claim-attacks-jeddah-port-saudi-oil-pipeline-2026-12-12/)\n- **朝鮮就日本遠程武器部署發出警告：** Reuters引述朝中社報道，朝鮮官員稱相關日本軍事設施將成為朝方戰略武器目標；屬朝方表態，不代表已發動攻擊。[Reuters全文](https://www.reuters.com/business/aerospace-defense/north-korea-warns-japans-missile-deployments-will-become-targets-its-strategic-2026-12-12/)\n\n海地相關報道未取得正文，不引用未讀取內容；上一版美股及樟宜事故不重列為今日新增。",
+      "items": [
+        {
+          "label": "最新可讀報道／發布時間未核實",
+          "title": "Reuters：塞爾維亞炸藥廠爆炸",
+          "published_at": null,
+          "data_as_of": "2026-12-12（Reuters文內日期）",
+          "source_url": "https://www.reuters.com/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/",
+          "verification_status": "content_verified_exact_publication_time_uncertain",
+          "new_in_window": null,
+          "new_vs_previous": true
+        },
+        {
+          "label": "來源聲稱／傷亡未獨立核實／發布時間未核實",
+          "title": "胡塞控制媒體稱薩達空襲造成傷亡",
+          "published_at": null,
+          "data_as_of": "2026-12-12（Reuters文內日期）",
+          "source_url": "https://www.reuters.com/world/middle-east/houthi-run-media-says-55-killed-saudi-strikes-yemens-saada-2026-12-12/",
+          "verification_status": "attributed_report_verified_underlying_casualties_not_independently_verified",
+          "new_in_window": null,
+          "new_vs_previous": true
+        },
+        {
+          "label": "武裝組織聲稱／發布時間未核實",
+          "title": "胡塞稱攻擊沙特目標",
+          "published_at": null,
+          "data_as_of": "2026-12-12（Reuters文內日期）",
+          "source_url": "https://www.reuters.com/world/middle-east/yemens-houthis-claim-attacks-jeddah-port-saudi-oil-pipeline-2026-12-12/",
+          "verification_status": "attributed_claim_report_verified_damage_not_verified",
+          "new_in_window": null,
+          "new_vs_previous": true
+        },
+        {
+          "label": "官方表態／發布時間未核實",
+          "title": "朝鮮警告日本遠程武器部署",
+          "published_at": null,
+          "data_as_of": "2026-12-13（Reuters文內首段日期；表態稱於周六）",
+          "source_url": "https://www.reuters.com/business/aerospace-defense/north-korea-warns-japans-missile-deployments-will-become-targets-its-strategic-2026-12-12/",
+          "verification_status": "attributed_statement_report_verified_exact_publication_time_uncertain",
+          "new_in_window": null,
+          "new_vs_previous": true
+        }
+      ]
+    },
+    {
+      "heading": "trending",
+      "status": "no_verified_update",
+      "body": "**本次未核實到新聞窗口內新的香港文化、科技消費或熱門話題更新；不等同沒有其他消息。**\n\n- 消委會「選擇資訊通」推出公告日期可核實為 **12月6日**，提供《選擇》文章、產品測試及調查資訊等。屬窗口前消息，只作參考，不列今日新增。[消委會新聞稿](https://www.consumer.org.hk/tc/press-release/p-CHOICE-App-Launch)\n- 47款5G手機評測仍只標示 **2026.12期**，未有可核實的實際發布日，且已在上一版提及，不重列新增。[消委會評測結果](https://www.consumer.org.hk/tc/article/2612-mobile-phones/2612-mobile-phones-test-items-and-results)\n\n港台可讀索引未提供本次窗口內相關完整報道，不以推測社交熱度填補本欄。",
+      "items": []
+    }
+  ],
+  "links": [
+    {
+      "label": "天文台9時實測資料API，09:21更新",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc"
+    },
+    {
+      "label": "天文台九天天氣預報API，09:25更新",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "label": "雷暴警告官方摘要，09:20發出",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc"
+    },
+    {
+      "label": "觀塘AQHI官方中文RSS，08:30資料",
+      "url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml"
+    },
+    {
+      "label": "第49周流感速遞中文官方PDF，12月10日發布",
+      "url": "https://www.chp.gov.hk/files/pdf/covid_flux_week49_10_12_2026_chi.pdf"
+    },
+    {
+      "label": "第49周流感速遞英文官方PDF",
+      "url": "https://www.chp.gov.hk/files/pdf/covid_flux_week49_10_12_2026_eng.pdf"
+    },
+    {
+      "label": "CHP流感新聞稿列表",
+      "url": "https://www.chp.gov.hk/en/miniweb/press_release/568.html"
+    },
+    {
+      "label": "港台：第一層新藥審批制度進展",
+      "url": "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/en/component/k2/1881264-20261212.htm"
+    },
+    {
+      "label": "新冠疫苗已公布安排",
+      "url": "https://www.chp.gov.hk/en/features/106934.html"
+    },
+    {
+      "label": "港台：實惠資料事故中文報道",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1881284-20261212.htm"
+    },
+    {
+      "label": "港台：實惠及AXA資料事故英文綜合報道",
+      "url": "https://news.rthk.hk/rthk/en/component/k2/1881283-20261212.htm?spTabChangeable=0"
+    },
+    {
+      "label": "Reuters：塞爾維亞炸藥廠爆炸，精確發布時間未核實",
+      "url": "https://www.reuters.com/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/"
+    },
+    {
+      "label": "Reuters：薩達空襲傷亡聲稱，未獨立核實",
+      "url": "https://www.reuters.com/world/middle-east/houthi-run-media-says-55-killed-saudi-strikes-yemens-saada-2026-12-12/"
+    },
+    {
+      "label": "Reuters：胡塞聲稱攻擊沙特目標",
+      "url": "https://www.reuters.com/world/middle-east/yemens-houthis-claim-attacks-jeddah-port-saudi-oil-pipeline-2026-12-12/"
+    },
+    {
+      "label": "Reuters：朝鮮就日本武器部署表態",
+      "url": "https://www.reuters.com/business/aerospace-defense/north-korea-warns-japans-missile-deployments-will-become-targets-its-strategic-2026-12-12/"
+    },
+    {
+      "label": "消委會「選擇資訊通」12月6日推出公告，非新增",
+      "url": "https://www.consumer.org.hk/tc/press-release/p-CHOICE-App-Launch"
+    }
+  ],
+  "metadata": {
+    "timezone": "Asia/Hong_Kong",
+    "news_window_start": "2026-12-12T08:54:00+08:00",
+    "news_cutoff_at": "2026-12-13T09:24:00+08:00",
+    "supplementary_weather_checked_at": "2026-12-13T09:28:00+08:00",
+    "weather_forecast_source_updated_at": "2026-12-13T09:25:00+08:00",
+    "based_on_file": "news-2026-12-12.json",
+    "format_note": "保留date、bot、title、summary、forecast_3day、sections、links欄位；各節加入結構化數據、來源時間及核實狀態。",
+    "label_definitions": {
+      "新增報道": "已核實發布時刻在本次新聞窗口內、且未列於上一版的報道；不代表事件於12月13日新發生。",
+      "更新": "對上一版主題有重新核實的新數據或進展。",
+      "沿用": "最新可核實的既有資料，並非本窗口內新發布。",
+      "延續": "既有事件或安排的後續資訊，不列為新事故。",
+      "發布時間未核實": "已核實全文報道內容，但沒有精確發布時刻；new_in_window以null表示未知，而非判定在窗口外。"
+    },
+    "verification_policy": "以官方API、RSS或已讀來源全文支持正文。資料時間與查閱時間分開記錄；未知值用null，不猜填。來源聲稱與已證實事件分開標註。",
+    "limitations": [
+      "新聞研究截至09:24；天氣另補查至09:28，包含09:25最新預報。各類資訊並非同分鐘同步更新。",
+      "AQHI採用已核實的08:30觀塘RSS條目，不聲稱是09:30或之後讀數。",
+      "首輪天氣API擷取回傳舊資料，最終以補查取得的今日09:21實測回應、09:25預報及09:20雷暴警告取代。",
+      "部分新聞索引滯後或動態列表無法完整擷取，本版是已核實摘要，不宣稱涵蓋全部當日消息。",
+      "流感仍沿用第49周已公布資料；索引擷取不完整，不能绝對排除更近期公告或報告。",
+      "國際Reuters報道內容已讀取，但精確發布時刻未核實；不標為已確認窗口內新增。",
+      "實惠及AXA報道發布於12月12日，事故發現／通報日期較早；不寫成12月13日新事故。"
+    ]
+  }
+}
