@@ -1,0 +1,729 @@
+{
+  "date": "2026-12-20",
+  "bot": "新聞bot",
+  "title": "2026-12-20 香港流感・天氣・醫療朝早摘要",
+  "summary": "10時天文台12°C，觀塘13°C。相對濕度65%，京士柏紫外線2（低）。今日預報10–14°C，早晚寒冷、天晴乾燥；寒冷天氣警告、強烈季候風信號及黃色火災危險警告生效。觀塘AQHI於10:30為2（低）。最新流感第50周陽性率6.64%，公院入院率0.36／萬人；周報12月17日發布，累計截至12月16日，並非今日新增。醫療新增寒冷天氣健康提醒；12月18日「1+」新藥批核及猴痘公告列作窗口外更新。本地包括李家超赴京述職、港鐵節日班次、議員議案新要求及華貴邨火警。國際有澳洲內政部網絡事故、AP中東報道及梅拉尼婭回應檔案言論；AP最新版本更新時間未知。文化消費包括黃大仙冬日嘉年華，另附WAIC專題及跨境家電安全提示。",
+  "forecast_3day": [
+    {
+      "date": "2026-12-20",
+      "label": "今日",
+      "high": 14,
+      "low": 10,
+      "text": "早晚寒冷。大致天晴及乾燥。",
+      "source_updated_at": "2026-12-20T09:50:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "date": "2026-12-21",
+      "label": "明日",
+      "high": 15,
+      "low": 10,
+      "text": "早上寒冷。大致天晴。日間乾燥，晚上部分時間多雲。",
+      "source_updated_at": "2026-12-20T09:50:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    },
+    {
+      "date": "2026-12-22",
+      "label": "後日",
+      "high": 19,
+      "low": 13,
+      "text": "大致多雲。早上相當清涼，日間短暫時間有陽光。",
+      "source_updated_at": "2026-12-20T09:50:00+08:00",
+      "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "weather",
+      "status": "verified_update",
+      "body": "| 項目 | 最新已核實資料 |\n| --- | --- |\n| 今早實測 | **10:00**：天文台 **12°C**、相對濕度 **65%**；觀塘 **13°C**。實測API於10:02更新。 |\n| 紫外線 | 京士柏過去一小時平均 **2（低）**。 |\n| 今日預報 | **10–14°C**，早晚寒冷，大致天晴及乾燥。九天預報09:50更新。 |\n| 明日／後日 | 12月21日 **10–15°C**；12月22日 **13–19°C**。逐日文字見forecast_3day。 |\n| 現行警告 | **寒冷天氣警告、強烈季候風信號、黃色火災危險警告**，10:54查閱時均生效。 |\n| 警告時間 | 寒冷警告摘要列12月19日11:45發出／重發，12月20日06:00更新；強烈季候風信號12月19日16:30發出；黃色火災危險警告12月20日09:00發出。官方摘要未列到期時間，expires_at為null。 |\n\n天文台10:45短期預報指出，強烈冬季季候風為廣東沿岸帶來寒冷乾燥天氣。\n\n來源：[實測API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc)、[九天預報API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc)、[短期預報API](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=tc)、[現行警告摘要](https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc)。",
+      "data": {
+        "timezone": "Asia/Hong_Kong",
+        "observation_at": "2026-12-20T10:00:00+08:00",
+        "observation_source_updated_at": "2026-12-20T10:02:00+08:00",
+        "hko_temperature_c": 12,
+        "hko_relative_humidity_percent": 65,
+        "kwun_tong_temperature_c": 13,
+        "kings_park_uv_index": 2,
+        "uv_risk": "低",
+        "uv_period": "過去一小時",
+        "forecast_source_updated_at": "2026-12-20T09:50:00+08:00",
+        "warnings_checked_at": "2026-12-20T10:54:34+08:00",
+        "warnings": [
+          {
+            "name": "寒冷天氣警告",
+            "code": "WCOLD",
+            "status_at_check": "active",
+            "issue_or_reissue_at": "2026-12-19T11:45:00+08:00",
+            "source_updated_at": "2026-12-20T06:00:00+08:00",
+            "expires_at": null
+          },
+          {
+            "name": "強烈季候風信號",
+            "code": "WMSGNL",
+            "status_at_check": "active",
+            "issue_or_reissue_at": "2026-12-19T16:30:00+08:00",
+            "source_updated_at": "2026-12-19T16:30:00+08:00",
+            "expires_at": null
+          },
+          {
+            "name": "火災危險警告（黃色）",
+            "code": "WFIREY",
+            "status_at_check": "active",
+            "issue_or_reissue_at": "2026-12-20T09:00:00+08:00",
+            "source_updated_at": "2026-12-20T09:00:00+08:00",
+            "expires_at": null
+          }
+        ],
+        "short_term_forecast_source_updated_at": "2026-12-20T10:45:00+08:00"
+      },
+      "items": [
+        {
+          "title": "天文台最新實測：氣溫、濕度、觀塘溫度及京士柏紫外線",
+          "label": "最新實測",
+          "published_at": "2026-12-20T10:02:00+08:00",
+          "data_as_of": "2026-12-20T10:00:00+08:00",
+          "event_date": "2026-12-20",
+          "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc",
+          "verification_status": "verified_official_api_fresh_response",
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "title": "天文台九天預報（摘錄今日至12月22日）",
+          "label": "預報",
+          "published_at": "2026-12-20T09:50:00+08:00",
+          "data_as_of": "2026-12-20T09:50:00+08:00",
+          "event_date": "2026-12-20至2026-12-22",
+          "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc",
+          "verification_status": "verified_official_api_and_static_bulletin",
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "title": "寒冷天氣警告",
+          "label": "查閱時現行警告",
+          "published_at": "2026-12-20T06:00:00+08:00",
+          "data_as_of": "2026-12-20T10:54:34+08:00",
+          "event_date": "2026-12-19",
+          "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc",
+          "verification_status": "active_in_official_warning_summary_expiry_not_provided",
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "title": "強烈季候風信號",
+          "label": "查閱時現行警告",
+          "published_at": "2026-12-19T16:30:00+08:00",
+          "data_as_of": "2026-12-20T10:54:34+08:00",
+          "event_date": "2026-12-19",
+          "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc",
+          "verification_status": "active_in_official_warning_summary_expiry_not_provided",
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "title": "火災危險警告（黃色）",
+          "label": "查閱時現行警告",
+          "published_at": "2026-12-20T09:00:00+08:00",
+          "data_as_of": "2026-12-20T10:54:34+08:00",
+          "event_date": "2026-12-20",
+          "source_url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc",
+          "verification_status": "active_in_official_warning_summary_expiry_not_provided",
+          "new_in_window": true,
+          "new_vs_previous": true
+        }
+      ]
+    },
+    {
+      "heading": "aqhi_kwun_tong",
+      "status": "verified_update",
+      "body": "| 項目 | 最新已核實資料 |\n| --- | --- |\n| 觀塘AQHI | **2（低）**，一般監測站。 |\n| 官方發布時間 | **2026年12月20日10:30**，香港時間。 |\n| 上一版對照 | 12月13日08:30為3（低）；兩個指定時點均屬低風險。 |\n\n來源：[環保署官方中文AQHI RSS](https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml)。",
+      "data": {
+        "station": "觀塘",
+        "station_type": "一般監測站",
+        "aqhi": 2,
+        "risk": "低",
+        "source_published_at": "2026-12-20T10:30:00+08:00",
+        "source_url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml",
+        "previous_reference": {
+          "aqhi": 3,
+          "source_published_at": "2026-12-13T08:30:00+08:00",
+          "note": "所附上一版資料；僅用作去重／時點對照，不作本次事實來源。"
+        }
+      },
+      "items": [
+        {
+          "title": "觀塘一般監測站 AQHI 最新值",
+          "label": "環保署最新發布",
+          "published_at": "2026-12-20T10:30:00+08:00",
+          "data_as_of": "2026-12-20T10:30:00+08:00",
+          "event_date": "2026-12-20",
+          "source_url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml",
+          "verification_status": "verified_from_fresh_raw_official_rss_xml",
+          "new_in_window": true,
+          "new_vs_previous": true
+        }
+      ]
+    },
+    {
+      "heading": "flu",
+      "status": "latest_published_update_outside_news_window",
+      "body": "**【最新已公布周報；非今日新增個案】** 衞生防護中心第50周《2019冠狀病毒病及流感速遞》於 **12月17日** 發布。報告期為 **12月6日至12日**；本季累計數據截至 **12月16日**。\n\n| 指標 | 最新數字 | 口徑／對照 |\n| --- | --- | --- |\n| 流感樣本陽性率 | **6.64%（643／9,690）** | 第50周；前周5.81%，基線4.94%。 |\n| 公院流感入院率 | **0.36／萬人** | 主要診斷為流感；前周0.35，基線0.27。 |\n| 成人本季嚴重個案／死亡 | **1,090宗／752宗** | 截至12月16日；18歲或以上、化驗確診流感並需入住深切治療部或死亡。 |\n| 全年齡本季嚴重個案／死亡 | **1,120宗／757宗** | 截至12月16日；兒童部分30宗，包括5宗死亡。 |\n| 第50周成人嚴重個案 | **39宗，包括24宗死亡** | 報告周數字，並非12月20日新增。 |\n| 同期新冠 | 整體活躍程度 **低**；核酸陽性檢測 **3宗** | 第50周；公共衞生化驗服務處樣本陽性率0.07%（7／9,344），嚴重／死亡個案0宗。 |\n\n**累計口徑：** 周報另列成人1,077宗／死亡747宗，用於「25個完整監測周」的跨季比較；上述1,090／752包括第51周首四天，累計至12月16日。兩者時段不同，最新累計採1,090／752。監測數字為臨時數據；成人入住深切治療部或死亡的原因亦可能涉及其他急性情況或慢性疾病。\n\n**窗口前公告：** 12月16日20:10官方公告稱，此前公布的11個月大女嬰流感嚴重個案當日離世。此公告早於本次24小時新聞窗口。\n\n來源：[第50周中文PDF](https://www.chp.gov.hk/files/pdf/covid_flux_week50_17_12_2026_chi.pdf)、[英文PDF](https://www.chp.gov.hk/files/pdf/covid_flux_week50_17_12_2026_eng.pdf)、[12月16日公告](https://www.info.gov.hk/gia/general/202612/16/P2026121600607.htm?fontSize=1)。",
+      "data": {
+        "report_week": 50,
+        "report_published_date": "2026-12-17",
+        "reporting_period_start": "2026-12-06",
+        "reporting_period_end": "2026-12-12",
+        "cumulative_data_as_of": "2026-12-16",
+        "influenza_test_positivity_percent": 6.64,
+        "influenza_test_samples": 9690,
+        "influenza_positive_samples": 643,
+        "influenza_baseline_percent": 4.94,
+        "previous_week_positivity_percent": 5.81,
+        "hospital_admission_rate_per_10000": 0.36,
+        "hospital_admission_baseline_per_10000": 0.27,
+        "previous_week_admission_rate_per_10000": 0.35,
+        "adult_severe_cases_season_cumulative": 1090,
+        "adult_deaths_season_cumulative": 752,
+        "all_age_severe_cases_season_cumulative": 1120,
+        "all_age_deaths_season_cumulative": 757,
+        "paediatric_severe_cases_season_cumulative": 30,
+        "paediatric_deaths_season_cumulative": 5,
+        "adult_severe_cases_report_week": 39,
+        "adult_deaths_report_week": 24,
+        "adult_comparison_complete_weeks": {
+          "number_of_complete_weeks": 25,
+          "current_season_severe_cases": 1077,
+          "current_season_deaths": 747,
+          "note": "跨季比較採完整監測周；與包含第51周首四天、截至12月16日的累計分開。"
+        },
+        "covid_local_activity": "低",
+        "covid_positive_nucleic_acid_tests_week": 3,
+        "covid_phlsb_positive_samples": 7,
+        "covid_phlsb_samples_tested": 9344,
+        "covid_phlsb_positivity_percent": 0.07,
+        "covid_severe_or_fatal_cases_week": 0,
+        "weekly_report_published_in_news_window": false,
+        "chinese_report_reverified": true,
+        "english_report_reverified": true,
+        "new_update_verified_in_news_window": false
+      },
+      "items": [
+        {
+          "title": "衞生防護中心第50周《2019冠狀病毒病及流感速遞》",
+          "label": "最新周報更新／窗口外已公布",
+          "published_at": "2026-12-17",
+          "data_as_of": "2026-12-16；報告期2026-12-06至2026-12-12",
+          "event_date": null,
+          "source_url": "https://www.chp.gov.hk/files/pdf/covid_flux_week50_17_12_2026_chi.pdf",
+          "verification_status": "verified_chinese_and_english_official_pdf_full_text_reporting_periods_reconciled",
+          "new_in_window": false,
+          "new_vs_previous": true
+        },
+        {
+          "title": "此前公布的11個月大女嬰流感死亡個案",
+          "label": "官方公告；窗口前；非本窗口新增",
+          "published_at": "2026-12-16T20:10:00+08:00",
+          "data_as_of": "截至公告發布；CHP公告稱當季兒童嚴重流感30宗、死亡5宗",
+          "event_date": "2026-12-16",
+          "source_url": "https://www.info.gov.hk/gia/general/202612/16/P2026121600607.htm?fontSize=1",
+          "verification_status": "official_full_text_read; announcement_and_death_date_verified; outside_news_window",
+          "new_in_window": false,
+          "new_vs_previous": true
+        }
+      ]
+    },
+    {
+      "heading": "medical",
+      "status": "verified_update_with_older_official_announcements",
+      "body": "### 香港醫療／公共衞生\n\n- **【窗口內公告】寒冷天氣健康提醒：** 衞生署12月19日11:54提醒長者、慢性病患者、戶外工作者、孕婦及兒童注意保暖。建議穿多層輕暖衣物、保持室內溫暖及通風、避免飲酒取暖，不適時求醫。使用燃燒器具須注意一氧化碳風險。[官方公告](https://www.info.gov.hk/gia/general/202612/19/P2026121900288.htm)\n- **【12月18日公告；窗口外】「1+」機制批准七款新藥：** 政府11:20公布七款新藥獲准在港註冊，機制下累計獲批30款。適應症涉及梗阻性肥厚型心肌病、晚期或轉移性非小細胞肺癌，以及精神分裂症；不同劑量分別計算。這是「1+」註冊機制，與上一版所述第一層審批制度分開。[官方公告](https://www.info.gov.hk/gia/general/202612/18/P2026121800296.htm)\n- **【12月18日公告；窗口外】確診猴痘個案：** 衞生防護中心18:45公布一名36歲男子確診，情況穩定。患者12月13日出現症狀，12月16日到伊利沙伯醫院求醫並留院隔離。公告稱患者未接種猴痘疫苗，中心正進行流行病學調查；自2022年起累計129宗。[官方公告](https://www.info.gov.hk/gia/general/202612/18/P2026121800664.htm)",
+      "data": {
+        "news_window_start": "2026-12-19T10:52:00+08:00",
+        "news_window_end": "2026-12-20T10:52:00+08:00",
+        "items_in_window_verified": 1,
+        "supplemental_out_of_window_items": 2,
+        "flu_data_included": false
+      },
+      "items": [
+        {
+          "title": "衞生防護中心提醒市民注意寒冷天氣下的健康防護",
+          "label": "窗口內新增公告",
+          "published_at": "2026-12-19T11:54:00+08:00",
+          "data_as_of": "2026-12-19（公告日期；建議按天氣情況適用）",
+          "event_date": "2026-12-19（公告因寒冷天氣發布；不是疾病事件）",
+          "source_url": "https://www.info.gov.hk/gia/general/202612/19/P2026121900288.htm",
+          "verification_status": "verified_full_official_text_and_publication_time",
+          "new_in_window": true,
+          "new_vs_previous": true
+        },
+        {
+          "title": "七款新藥按「1+」機制獲准註冊，累計30款",
+          "label": "窗口外補充／近七日最新公布",
+          "published_at": "2026-12-18T11:20:00+08:00",
+          "data_as_of": "2026-12-18",
+          "event_date": "2026-12-18（政府公布註冊批准）",
+          "source_url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800296.htm",
+          "verification_status": "verified_full_official_text_and_publication_time",
+          "new_in_window": false,
+          "new_vs_previous": true,
+          "data": {
+            "new_drugs_approved_in_release": 7,
+            "cumulative_1plus_approved": 30,
+            "indications": [
+              "症狀性梗阻性肥厚型心肌病（兩款不同劑量）",
+              "晚期或轉移性非小細胞肺癌（一款）",
+              "精神分裂症（四款不同劑量）"
+            ],
+            "hospital_authority_drug_formulary_total_listed_as_reported": 8,
+            "special_drug_category_listed_as_reported": 6
+          }
+        },
+        {
+          "title": "衞生防護中心調查一宗確診猴痘個案",
+          "label": "窗口外補充／近七日最新公布",
+          "published_at": "2026-12-18T18:45:00+08:00",
+          "data_as_of": "2026-12-18（公告所載最新個案及累計情況）",
+          "event_date": "2026-12-13（症狀開始）；2026-12-16（求醫、留院及確診檢測）",
+          "source_url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800664.htm",
+          "verification_status": "verified_full_official_text_and_publication_time",
+          "new_in_window": false,
+          "new_vs_previous": true,
+          "data": {
+            "patient_age": 36,
+            "condition_at_release": "穩定",
+            "vaccination_status_reported": "未接種猴痘疫苗",
+            "reported_high_risk_contacts_in_hong_kong": 2,
+            "cases_since_2022_total_as_reported": 129,
+            "local_cases_as_reported": 99,
+            "imported_cases_as_reported": 29,
+            "infection_location_under_investigation_as_reported": 1
+          }
+        }
+      ]
+    },
+    {
+      "heading": "hk_news",
+      "status": "verified_updates",
+      "body": "### 香港本地時事\n\n- **【12月20日08:12報道】李家超赴北京述職：** 港台報道李家超早上約8時抵達香港機場，啟程赴北京向國家領導人匯報香港最新情況。行程至12月22日，離港期間由陳國基署理行政長官職務。[港台全文](https://news.rthk.hk/rthk/ch/component/k2/1882193-20261220.htm?spTabChangeable=0)\n- **【12月19日10:59報道】港鐵節日班次：** 港鐵由12月19日至2027年1月3日加強東鐵綫及港島綫班次。平安夜及除夕大部分本地鐵路綫、七條輕鐵綫通宵服務；機場快綫、迪士尼綫及東鐵綫往返羅湖／落馬洲車程除外。除夕羅湖方向服務另因口岸安排延長，落馬洲方向維持原有安排。[港台全文](https://news.rthk.hk/rthk/ch/component/k2/1882135-20261219.htm?spTabChangeable=0)\n- **【12月19日18:59報道】議員議案新要求：** 立法會主席李慧琼表示，自2027年起議員提出無立法效力議案時須附初步調研成果及具體倡議。報道未列具體生效日。[港台全文](https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm?spTabChangeable=0)\n- **【12月19日15:32報道】華貴邨住宅火警：** 華孝樓一個單位當日上午起火，警方約10:50接報，消防約11時救熄。初步調查指睡房抽濕機起火；約10人疏散，無人受傷。[港台全文](https://news.rthk.hk/rthk/ch/component/k2/1882146-20261219.htm?spTabChangeable=0)",
+      "data": {
+        "timezone": "Asia/Hong_Kong",
+        "news_window_start": "2026-12-19T10:52:00+08:00",
+        "news_window_end": "2026-12-20T10:52:00+08:00",
+        "checked_at": "2026-12-20T10:55:11+08:00",
+        "prior_local_topics_not_repeated": [
+          "實惠及Pricerite Home資料事故",
+          "AXA資料事故"
+        ]
+      },
+      "items": [
+        {
+          "title": "李家超抵達機場啟程前往北京述職",
+          "label": "窗口內報道／公共事務",
+          "published_at": "2026-12-20T08:12:00+08:00",
+          "data_as_of": "2026-12-20T08:12:00+08:00（港台報道發布時）",
+          "event_date": "2026-12-20至2026-12-22",
+          "source_url": "https://news.rthk.hk/rthk/ch/component/k2/1882193-20261220.htm?spTabChangeable=0",
+          "verification_status": "verified_full_text_publication_time_and_journey_details",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "data": {
+            "reported_airport_arrival": "2026-12-20早上約08:00",
+            "purpose": "向國家領導人匯報香港各方面最新情況",
+            "acting_chief_executive_during_absence": "政務司司長陳國基"
+          }
+        },
+        {
+          "title": "港鐵今天起加強東鐵綫港島綫班次，平安夜除夕大部分路綫通宵行駛",
+          "label": "窗口內報道／交通",
+          "published_at": "2026-12-19T10:59:00+08:00",
+          "data_as_of": "2026-12-19（港鐵服務安排）",
+          "event_date": "2026-12-19至2027-01-03；節日安排包括2026-12-24及2026-12-31晚",
+          "source_url": "https://news.rthk.hk/rthk/ch/component/k2/1882135-20261219.htm?spTabChangeable=0",
+          "verification_status": "verified_full_text_publication_time_and_service_details",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "data": {
+            "regular_enhanced_service_lines": [
+              "東鐵綫",
+              "港島綫"
+            ],
+            "enhanced_service_period_end": "2027-01-03",
+            "local_rail_lines_running_overnight": "大部分本地鐵路綫；機場快綫、迪士尼綫及東鐵綫往返羅湖／落馬洲的車程除外",
+            "light_rail_overnight_lines": 7,
+            "lo_wu_service_extension_on_new_years_eve": true,
+            "lok_ma_chau_service_extension": false
+          }
+        },
+        {
+          "title": "明年起議員提無立法效力議案須附初步調研成果",
+          "label": "窗口內報道／公共政策",
+          "published_at": "2026-12-19T18:59:00+08:00",
+          "data_as_of": "2026-12-19（港台報道所載主席表述）",
+          "event_date": "2027年起（具體生效日未述）",
+          "source_url": "https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm?spTabChangeable=0",
+          "verification_status": "verified_full_text_publication_time_and_claim",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "data": {
+            "requirement": "提出無立法效力議案時須附初步調研成果及具體倡議",
+            "attributed_to": "立法會主席李慧琼",
+            "specific_effective_date": null
+          }
+        },
+        {
+          "title": "華貴邨華孝樓火警一度傳出爆炸聲，約10人疏散無人受傷",
+          "label": "窗口內報道／本地事件",
+          "published_at": "2026-12-19T15:32:00+08:00",
+          "data_as_of": "2026-12-19（港台報道所載警方及消防資訊）",
+          "event_date": "2026-12-19",
+          "source_url": "https://news.rthk.hk/rthk/ch/component/k2/1882146-20261219.htm?spTabChangeable=0",
+          "verification_status": "verified_full_text_publication_time_reported_casualty_and_evacuation_figures",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "data": {
+            "location": "香港仔華貴邨華孝樓",
+            "police_report_received_at": "2026-12-19T10:50:00+08:00",
+            "fire_extinguished_at_approx": "2026-12-19T11:00:00+08:00",
+            "initially_suspected_cause": "睡房內一部抽濕機起火",
+            "evacuated_approx": 10,
+            "injuries_reported": 0
+          }
+        }
+      ]
+    },
+    {
+      "heading": "world_news",
+      "status": "verified_reports_with_update_time_limit",
+      "body": "### 國際新聞\n\n- **【12月20日09:44香港時間報道】澳洲內政部網絡事故：** SBS引述內政部稱，事故影響有限數量非核心網上服務，部分表格及入口網站暫時下線調查，並設替代安排。部門未公布攻擊者身分或是否有資料外洩。[SBS全文](https://www.sbs.com.au/news/article/home-affairs-takes-some-online-services-offline-after-cyber-incident/55zqoryef)、[Reuters全文](https://www.reuters.com/world/australias-home-affairs-hit-by-cyber-attack-online-services-2026-12-20/)\n- **【最新可讀版本；更新時刻未核實】AP中東報道：** AP最新全文引述加沙衛生部門及醫院人員稱，12月19日多地空襲造成8人死亡；以軍稱部分空襲針對武裝分子，並在約旦河西岸加強戒備及增派兵力。同篇報道引述胡塞控制的衛生部發言人稱，薩那空襲造成10死、33傷，並歸咎沙特。AP表示未能獨立核實該傷亡說法，沙特當時未即時評論。較早轉載版本只報道加沙2人死亡，未包含最新段落，因此不把較早刊出時間套用到最新數字。[AP最新全文](https://apnews.com/article/yemen-houthis-saudis-iran-gaza-israel-december-19-2026-01e64230ab21398794be81725bae3c84)\n- **【12月20日04:20香港時間報道】梅拉尼婭·特朗普回應愛潑斯坦檔案言論：** 《The Hindu》轉載Reuters，報道她12月19日反駁眾議員托馬斯·馬西對檔案內容的暗示，要求他提出支持其說法的內容。報道指馬西沒有提供相關證據。[Reuters轉載全文](https://www.thehindu.com/news/international/melania-trump-accuses-republican-lawmaker-of-baseless-lies-about-epstein-files/article71836337.ece)",
+      "data": {
+        "timezone": "Asia/Hong_Kong",
+        "items_count": 3,
+        "precise_window_publication_time_verified_items": 2,
+        "latest_version_time_unknown_items": 1
+      },
+      "items": [
+        {
+          "title": "澳洲內政部因網絡事故暫停部分非核心網上服務",
+          "label": "窗口內更新／官方事故公告",
+          "published_at": "2026-12-20T09:44:00+08:00",
+          "data_as_of": "2026-12-20（內政部公告；SBS報道於12:44 AEDT刊出）",
+          "event_date": "2026-12-20",
+          "source_url": "https://www.sbs.com.au/news/article/home-affairs-takes-some-online-services-offline-after-cyber-incident/55zqoryef",
+          "verification_status": "full_text_verified_SBS_and_Reuters; department_statement_attributed; attacker_and_data_impact_unknown",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "data": {
+            "official_description": "影響有限數量非核心網上服務的網絡事故",
+            "response": "部分網上表格及入口網站暫時下線調查；可行情況下設有替代安排",
+            "attacker_identified": false,
+            "data_exfiltration_disclosed": false,
+            "corroborating_source_url": "https://www.reuters.com/world/australias-home-affairs-hit-by-cyber-attack-online-services-2026-12-20/",
+            "Reuters_listed_publication_time": "2026-12-19T20:39:00-05:00"
+          }
+        },
+        {
+          "title": "AP：加沙空襲與西岸部署；胡塞方面稱薩那空襲造成傷亡",
+          "label": "最新可讀報道／最新版本更新時間未核實",
+          "published_at": null,
+          "data_as_of": "2026-12-19（報道文內Saturday；最新版本查閱於12月20日）",
+          "event_date": "2026-12-19",
+          "source_url": "https://apnews.com/article/yemen-houthis-saudis-iran-gaza-israel-december-19-2026-01e64230ab21398794be81725bae3c84",
+          "verification_status": "verified_AP_latest_full_text_update_timestamp_unknown_casualty_attribution_retained",
+          "new_in_window": null,
+          "new_vs_previous": true,
+          "data": {
+            "gaza_reported_fatalities": 8,
+            "gaza_fatality_source": "當地衛生部門及醫院人員",
+            "sanaa_claimed_killed": 10,
+            "sanaa_claimed_injured": 33,
+            "sanaa_claim_source": "胡塞控制的衛生部發言人",
+            "sanaa_casualties_independently_verified": false,
+            "earlier_republication": {
+              "source_url": "https://www.usnews.com/news/world/articles/2026-12-19/israeli-strike-kills-2-in-gaza-as-army-ramps-up-forces-in-west-bank-and-other-mideast-news",
+              "displayed_publication_time": "2026-12-19 04:01（頁面未在可讀正文標明時區）",
+              "gaza_fatalities_in_earlier_version": 2,
+              "note": "較早版本沒有最新8人死亡及薩那段落；不將其刊出時間套用到AP最新內容。"
+            }
+          }
+        },
+        {
+          "title": "梅拉尼婭·特朗普反駁眾議員對愛潑斯坦檔案的說法",
+          "label": "窗口內報道／對政治人物言論的報道",
+          "published_at": "2026-12-20T04:20:00+08:00",
+          "data_as_of": "2026-12-19（馬西於18日受訪；梅拉尼婭於19日發言）",
+          "event_date": "2026-12-19",
+          "source_url": "https://www.thehindu.com/news/international/melania-trump-accuses-republican-lawmaker-of-baseless-lies-about-epstein-files/article71836337.ece",
+          "verification_status": "full_text_verified; statements_attributed_to_named_speakers; underlying_allegation_not_substantiated_in_report",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "data": {
+            "published_local_time": "2026-12-20T01:50:00+05:30",
+            "reported_earlier_interview_date": "2026-12-18",
+            "source_credit": "Reuters經《The Hindu》轉載"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "trending",
+      "status": "partial_verified_updates",
+      "body": "### 文化、消費及科技更新\n\n- **【12月20日10:33報道】黃大仙冬日嘉年華：** 文匯報報道活動由12月19日至27日在黃大仙廣場舉行，設40個特色攤位與遊戲區，包括本地產品、文創手作及美食。[文匯報全文](https://www.wenweipo.com/a/202612/20/AP6b273e93e4b028ec0198c6a9.html)\n- **【12月20日日報；精確時刻未顯示】WAIC香港活動專題：** 明報報道世界人工智能大會在香港舉辦延伸活動；「全球啟新盛會」已於12月10至11日在科學園舉行，報道引述承辦方稱逾5,000名業內人士出席。事件日期早於今日，日報刊登時刻未顯示。[明報全文](https://news.mingpao.com/pns/%E6%B8%AF%E8%81%9E/article/20261220/s00002/1797702633900/%E5%B9%B4%E5%B9%B4%E4%B8%8A%E6%B5%B7%E8%BE%A6-%E4%BB%8A%E5%B9%B4%E8%B5%B7%E6%B8%AF%E5%8F%A6%E8%A8%AD%E5%B1%95%E6%9C%83%E6%8B%93%E8%A6%96%E9%87%8E-ai%E5%A4%A7%E6%9C%83%E6%89%BF%E8%BE%A6%E6%96%B9-%E6%BB%AC%E5%BD%B1%E9%9F%BF%E5%85%A8%E5%9C%8B-%E6%B8%AF%E5%8A%A9%E5%87%BA%E6%B5%B7)\n- **【12月18日公告；窗口外】跨境家電及氣體用具提示：** 粵港澳三地消委會提醒消費者核對安全規格、認證及跨境售後安排。香港消委會指出，內地CCC認證不等同符合香港規例；香港住宅式氣體用具須獲機電工程署批准並附GU標誌。[消委會全文](https://www.consumer.org.hk/tc/press-release/p-cross-boundary-purchases-of-electrical-and-domestic-gas-appliances)\n\n本欄列文化及消費科技消息，沒有社交熱度排行。",
+      "data": {
+        "news_window_start": "2026-12-19T10:52:00+08:00",
+        "news_window_end": "2026-12-20T10:52:00+08:00",
+        "verified_within_window_exact_publication_time": 1,
+        "date_in_window_but_exact_publication_time_unknown": 1,
+        "latest_7_days_outside_window": 1,
+        "previously_covered_excluded": [
+          "消委會「選擇資訊通」",
+          "47款5G手機測試"
+        ]
+      },
+      "items": [
+        {
+          "title": "黃大仙繽紛冬日嘉年華登場，設40個攤位",
+          "label": "窗口內報道",
+          "published_at": "2026-12-20T10:33:53+08:00",
+          "data_as_of": "2026-12-20",
+          "event_date": "2026-12-19至2026-12-27",
+          "source_url": "https://www.wenweipo.com/a/202612/20/AP6b273e93e4b028ec0198c6a9.html",
+          "verification_status": "verified_full_text_and_exact_publication_time",
+          "new_in_window": true,
+          "new_vs_previous": true,
+          "organizer": "中國香港文化體育旅遊協會",
+          "venue": "黃大仙廣場",
+          "booths": 40,
+          "activities": [
+            "本地特色產品",
+            "文創手作",
+            "美食",
+            "互動遊戲"
+          ]
+        },
+        {
+          "title": "世界人工智能大會在香港舉辦延伸活動",
+          "label": "刊登日期為窗口日；精確發布時間未顯示",
+          "published_at": null,
+          "data_as_of": "2026-12-20（日報日期）",
+          "event_date": "2026-12-10至2026-12-11",
+          "source_url": "https://news.mingpao.com/pns/%E6%B8%AF%E8%81%9E/article/20261220/s00002/1797702633900/%E5%B9%B4%E5%B9%B4%E4%B8%8A%E6%B5%B7%E8%BE%A6-%E4%BB%8A%E5%B9%B4%E8%B5%B7%E6%B8%AF%E5%8F%A6%E8%A8%AD%E5%B1%95%E6%9C%83%E6%8B%93%E8%A6%96%E9%87%8E-ai%E5%A4%A7%E6%9C%83%E6%89%BF%E8%BE%A6%E6%96%B9-%E6%BB%AC%E5%BD%B1%E9%9F%BF%E5%85%A8%E5%9C%8B-%E6%B8%AF%E5%8A%A9%E5%87%BA%E6%B5%B7",
+          "verification_status": "verified_full_text_publication_date_only",
+          "new_in_window": null,
+          "new_vs_previous": true,
+          "reported_attendance": "逾5,000名業內人士",
+          "event_venue": "香港科學園",
+          "publication_time_note": "頁面只列2026年12月20日，沒有精確發布時刻；不推定落在窗口截點前。"
+        },
+        {
+          "title": "粵港澳三地消委會聯合提示跨境購買家電及住宅式氣體用具風險",
+          "label": "近七日窗口外補充",
+          "published_at": null,
+          "data_as_of": "2026-12-18",
+          "event_date": "2026-12-18（三地聯合發布）",
+          "source_url": "https://www.consumer.org.hk/tc/press-release/p-cross-boundary-purchases-of-electrical-and-domestic-gas-appliances",
+          "verification_status": "verified_official_full_text_publication_date_only",
+          "new_in_window": false,
+          "new_vs_previous": true,
+          "issuing_organizations": [
+            "廣東省消費者委員會",
+            "香港消費者委員會",
+            "澳門特別行政區政府經濟及科技發展局消費者委員會"
+          ],
+          "key_advice": [
+            "核對產品安全規格及認證",
+            "固定電力工程交由註冊承辦商",
+            "香港住宅式氣體用具須獲批准並附GU標誌",
+            "購買前核實跨境保修安排"
+          ],
+          "published_date": "2026-12-18"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "香港天文台每小時天氣讀數 API（rhrread）",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc",
+      "published_at": "2026-12-20T10:02:00+08:00",
+      "data_as_of": "2026-12-20T10:00:00+08:00"
+    },
+    {
+      "label": "香港天文台九天預報 API（fnd）",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc",
+      "published_at": "2026-12-20T09:50:00+08:00",
+      "data_as_of": "2026-12-20T09:50:00+08:00"
+    },
+    {
+      "label": "香港天文台短期預報 API（flw）",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=tc",
+      "published_at": "2026-12-20T10:45:00+08:00",
+      "data_as_of": "2026-12-20T10:45:00+08:00"
+    },
+    {
+      "label": "香港天文台現行警告摘要 API（warnsum）",
+      "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc",
+      "published_at": null,
+      "data_as_of": "2026-12-20T10:54:34+08:00（實際讀取）"
+    },
+    {
+      "label": "香港天文台寒冷天氣警告政府新聞稿",
+      "url": "https://www.info.gov.hk/gia/wr/202612/20/P2026122000129.htm",
+      "published_at": "2026-12-20T06:00:00+08:00",
+      "data_as_of": "2026-12-20T06:00:00+08:00"
+    },
+    {
+      "label": "香港天文台九天預報靜態官方頁",
+      "url": "https://www.hko.gov.hk/textonly/v2/forecast/nday_v2.htm",
+      "published_at": "2026-12-20T09:50:00+08:00",
+      "data_as_of": "2026-12-20T09:50:00+08:00"
+    },
+    {
+      "label": "環境保護署 AQHI 官方中文 RSS（原始XML）",
+      "url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_ChT.xml",
+      "published_at": "2026-12-20T10:30:00+08:00",
+      "data_as_of": "2026-12-20T10:30:00+08:00"
+    },
+    {
+      "label": "CHP第50周中文《2019冠狀病毒病及流感速遞》官方PDF",
+      "url": "https://www.chp.gov.hk/files/pdf/covid_flux_week50_17_12_2026_chi.pdf",
+      "published_at": "2026-12-17",
+      "data_as_of": "2026-12-16；報告期2026-12-06至2026-12-12"
+    },
+    {
+      "label": "政府新聞處：嬰兒此前報告為嚴重兒童流感個案後離世",
+      "url": "https://www.info.gov.hk/gia/general/202612/16/P2026121600607.htm?fontSize=1",
+      "published_at": "2026-12-16T20:10:00+08:00",
+      "data_as_of": "2026-12-16"
+    },
+    {
+      "label": "政府新聞公報：衞生防護中心提醒市民注意寒冷天氣",
+      "url": "https://www.info.gov.hk/gia/general/202612/19/P2026121900288.htm",
+      "published_at": "2026-12-19T11:54:00+08:00",
+      "data_as_of": "2026-12-19"
+    },
+    {
+      "label": "政府新聞公報：七款新藥按「1+」機制獲准註冊",
+      "url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800296.htm",
+      "published_at": "2026-12-18T11:20:00+08:00",
+      "data_as_of": "2026-12-18"
+    },
+    {
+      "label": "政府新聞公報：衞生防護中心調查確診猴痘個案",
+      "url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800664.htm",
+      "published_at": "2026-12-18T18:45:00+08:00",
+      "data_as_of": "2026-12-18"
+    },
+    {
+      "label": "香港電台：明年起議員提無立法效力議案須附初步調研成果",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm?spTabChangeable=0",
+      "published_at": "2026-12-19T18:59:00+08:00",
+      "data_as_of": "2026-12-19"
+    },
+    {
+      "label": "香港電台：港鐵節日期間加強班次及通宵服務",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882135-20261219.htm?spTabChangeable=0",
+      "published_at": "2026-12-19T10:59:00+08:00",
+      "data_as_of": "2026-12-19（公布服務安排）"
+    },
+    {
+      "label": "香港電台：李家超抵達機場啟程前往北京述職",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882193-20261220.htm?spTabChangeable=0",
+      "published_at": "2026-12-20T08:12:00+08:00",
+      "data_as_of": "2026-12-20"
+    },
+    {
+      "label": "香港電台：華貴邨華孝樓火警",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882146-20261219.htm?spTabChangeable=0",
+      "published_at": "2026-12-19T15:32:00+08:00",
+      "data_as_of": "2026-12-19"
+    },
+    {
+      "label": "SBS News：澳洲內政部網絡事故全文",
+      "url": "https://www.sbs.com.au/news/article/home-affairs-takes-some-online-services-offline-after-cyber-incident/55zqoryef",
+      "published_at": "2026-12-20T12:44:00+11:00",
+      "data_as_of": "2026-12-20"
+    },
+    {
+      "label": "Reuters：澳洲內政部網絡事故全文",
+      "url": "https://www.reuters.com/world/australias-home-affairs-hit-by-cyber-attack-online-services-2026-12-20/",
+      "published_at": "2026-12-19T20:39:00-05:00",
+      "data_as_of": "2026-12-20"
+    },
+    {
+      "label": "Associated Press：中東報道全文",
+      "url": "https://apnews.com/article/yemen-houthis-saudis-iran-gaza-israel-december-19-2026-01e64230ab21398794be81725bae3c84",
+      "published_at": null,
+      "data_as_of": "12月19日事件；最新全文版本查閱於12月20日，精確更新時刻未顯示"
+    },
+    {
+      "label": "U.S. News & World Report：AP中東稿件轉載，供核對刊出時間",
+      "url": "https://www.usnews.com/news/world/articles/2026-12-19/israeli-strike-kills-2-in-gaza-as-army-ramps-up-forces-in-west-bank-and-other-mideast-news",
+      "published_at": null,
+      "data_as_of": "較早AP轉載版本；頁面標12月19日04:01，內容僅報加沙2人死亡"
+    },
+    {
+      "label": "The Hindu：Reuters報道梅拉尼婭·特朗普回應愛潑斯坦檔案言論",
+      "url": "https://www.thehindu.com/news/international/melania-trump-accuses-republican-lawmaker-of-baseless-lies-about-epstein-files/article71836337.ece",
+      "published_at": "2026-12-20T01:50:00+05:30",
+      "data_as_of": "報道提及2026-12-18及19日言論與國會表決"
+    },
+    {
+      "label": "香港文匯報：黃大仙繽紛冬日嘉年華",
+      "url": "https://www.wenweipo.com/a/202612/20/AP6b273e93e4b028ec0198c6a9.html",
+      "published_at": "2026-12-20T10:33:53+08:00",
+      "data_as_of": "2026-12-20"
+    },
+    {
+      "label": "明報：WAIC香港延伸活動專題",
+      "url": "https://news.mingpao.com/pns/%E6%B8%AF%E8%81%9E/article/20261220/s00002/1797702633900/%E5%B9%B4%E5%B9%B4%E4%B8%8A%E6%B5%B7%E8%BE%A6-%E4%BB%8A%E5%B9%B4%E8%B5%B7%E6%B8%AF%E5%8F%A6%E8%A8%AD%E5%B1%95%E6%9C%83%E6%8B%93%E8%A6%96%E9%87%8E-ai%E5%A4%A7%E6%9C%83%E6%89%BF%E8%BE%A6%E6%96%B9-%E6%BB%AC%E5%BD%B1%E9%9F%BF%E5%85%A8%E5%9C%8B-%E6%B8%AF%E5%8A%A9%E5%87%BA%E6%B5%B7",
+      "published_at": null,
+      "data_as_of": "2026-12-20（日報日期；精確發布時間未顯示）"
+    },
+    {
+      "label": "香港消費者委員會：粵港澳跨境購買家電及住宅式氣體用具聯合提示",
+      "url": "https://www.consumer.org.hk/tc/press-release/p-cross-boundary-purchases-of-electrical-and-domestic-gas-appliances",
+      "published_at": null,
+      "data_as_of": "2026-12-18"
+    },
+    {
+      "label": "CHP第50周英文周報（完整監測周與最新累計口徑核對）",
+      "url": "https://www.chp.gov.hk/files/pdf/covid_flux_week50_17_12_2026_eng.pdf",
+      "published_at": "2026-12-17",
+      "data_as_of": "累計截至2026-12-16；報告期2026-12-06至12-12"
+    }
+  ],
+  "metadata": {
+    "timezone": "Asia/Hong_Kong",
+    "news_window_start": "2026-12-19T10:52:00+08:00",
+    "news_cutoff_at": "2026-12-20T10:52:00+08:00",
+    "primary_research_checked_through": "2026-12-20T10:55:20+08:00",
+    "targeted_clarification_checked_at": "2026-12-20T10:57:31+08:00",
+    "weather_observation_at": "2026-12-20T10:00:00+08:00",
+    "weather_forecast_source_updated_at": "2026-12-20T09:50:00+08:00",
+    "weather_warning_checked_at": "2026-12-20T10:54:34+08:00",
+    "aqhi_source_published_at": "2026-12-20T10:30:00+08:00",
+    "based_on_file": "news-2026-12-13.json",
+    "format_note": "保留date、bot、title、summary、forecast_3day、sections、links，並附結構化數據、來源時間及核實狀態。",
+    "label_definitions": {
+      "窗口內報道": "可核實發布時刻介乎12月19日10:52與12月20日10:52的消息；事件可以早於發布日。",
+      "窗口外更新": "近七日重要已公布消息，早於本次24小時新聞窗口，但相較上一版有新資料。",
+      "最新周報": "最新核實官方監測報告；數據期依周報列示，並非今日新增個案。",
+      "發布時間未核實": "已讀全文或可核實刊登日，但精確刊出或更新時間未知；new_in_window為null。"
+    },
+    "verification_policy": "官方數據以API／RSS／PDF為依據；新聞引用已讀全文。未知值用null。來源聲稱保留歸屬，報道時間、事件日期與資料期分開記錄。",
+    "clarifications": [
+      "流感周報的成人1,077／747採25個完整監測周；1,090／752包含第51周首四天並累計至12月16日。中英文周報均已核對，並非同一時段的矛盾數字。",
+      "AP最新中東全文與較早U.S. News轉載版本內容不同，未把較早版本的刊出時間套用到最新8人死亡及薩那傷亡段落。"
+    ],
+    "limitations": [
+      "各類資料按各自更新週期發布；10時實測、10:30 AQHI及09:50三日預報並非同分鐘快照。",
+      "官方警告摘要未列三項警告到期時間，expires_at均為null；生效狀態截至10:54查閱。",
+      "流感第50周周報及12月16日嬰兒死亡公告早於新聞窗口；窗口內未核實到新的嚴重／死亡公告。",
+      "醫療12月18日新藥及猴痘公告、消委會12月18日提示為窗口外補充；WAIC報道事件發生於12月10至11日。",
+      "AP最新版本精確更新時間、明報專題精確刊出時間未知；相關new_in_window為null。",
+      "胡塞方面所稱薩那傷亡未經AP獨立核實。",
+      "本版為來源支持的精選摘要，不是所有當日消息的完整清單。"
+    ]
+  }
+}
