@@ -714,3 +714,116 @@ a.open-browser:hover {
   .json-template-code { font-size: 0.72rem; padding: 0.6rem 0.55rem; }
   .upload-paste { font-size: 0.75rem; }
 }
+
+/* Live weather bar, warnings & direct GitHub publish controls */
+.live-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin: -0.25rem 0 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.live-dot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 50%;
+  background: var(--accent2);
+  flex: none;
+}
+.live-dot.is-fallback {
+  background: var(--mid);
+}
+.warning-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+.warning-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff3d6;
+  background: rgba(240, 180, 41, 0.22);
+  border: 1px solid rgba(240, 180, 41, 0.55);
+}
+:root[data-theme="light"] .warning-pill {
+  color: #6b3400;
+  background: #fff1cc;
+  border-color: #e6b84c;
+}
+.empty-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.manual-btn-primary {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #071911;
+}
+.manual-btn-primary:hover {
+  filter: brightness(1.06);
+  color: #071911;
+  border-color: var(--accent2);
+}
+.manual-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+.manual-btn-danger {
+  color: var(--high);
+}
+.manual-btn-danger:hover {
+  border-color: var(--high);
+  color: var(--high);
+}
+.token-box {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
+}
+.token-box summary {
+  cursor: pointer;
+  padding: 0.2rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.token-box summary:hover {
+  color: var(--accent);
+}
+.token-box-body {
+  padding-top: 0.55rem;
+}
+.token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.token-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+}

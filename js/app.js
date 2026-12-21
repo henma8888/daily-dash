@@ -1,6 +1,18 @@
 (function () {
-  // Public JSON on GitHub (NAS page can stay; also works on GitHub Pages)
-  const DATA_BASE = "https://raw.githubusercontent.com/henma8888/daily-dash/main/data";
+  const REPO_OWNER = "henma8888";
+  const REPO_NAME = "daily-dash";
+  const REPO_BRANCH = "main";
+  const DATA_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/data`;
+  const GH_API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents`;
+  const GH_TOKEN_KEY = "dd-gh-token";
+  const PUBLISHED_CACHE_PREFIX = "dd-published-cache:";
+  const PUBLISHED_CACHE_TTL_MS = 10 * 60 * 1000;
+
+  const HKO_RHRREAD = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc";
+  const HKO_FND = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc";
+  const HKO_WARNSUM = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc";
+  const EPD_AQHI_JSON = "https://dashboard.data.gov.hk/api/aqhi-individual?format=json";
+
   const BOTS = {
     news: { file: "news", label: "新聞bot", page: "index.html" },
   };
@@ -13,6 +25,9 @@
     aqhi_kwun_tong: "觀塘空氣質素",
     flu: "流感",
     medical: "醫療",
+    hk_news: "本地新聞",
+    world_news: "國際新聞",
+    trending: "熱話／文化",
     news: "新聞",
   };
 
@@ -67,6 +82,18 @@
     }).format(new Date());
   }
 
+  function formatTimeHK(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return new Intl.DateTimeFormat("zh-HK", {
+      timeZone: "Asia/Hong_Kong",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(d);
+  }
+
   /** Move a YYYY-MM-DD calendar date by whole days. Independent of the browser zone. */
   function shiftDate(iso, days) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
@@ -76,6 +103,15 @@
     const mo = String(utc.getUTCMonth() + 1).padStart(2, "0");
     const d = String(utc.getUTCDate()).padStart(2, "0");
     return y + "-" + mo + "-" + d;
+  }
+
+  function dayDiff(baseIso, targetIso) {
+    const b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(baseIso || ""));
+    const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(targetIso || ""));
+    if (!b || !t) return null;
+    const bu = Date.UTC(Number(b[1]), Number(b[2]) - 1, Number(b[3]));
+    const tu = Date.UTC(Number(t[1]), Number(t[2]) - 1, Number(t[3]));
+    return Math.round((tu - bu) / 86400000);
   }
 
   function goToDate(date) {
@@ -96,15 +132,39 @@
     history.replaceState(null, "", u);
   }
 
+  function readPublishedCache(date) {
+    try {
+      const raw = localStorage.getItem(PUBLISHED_CACHE_PREFIX + date);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !obj.data || Date.now() - Number(obj.savedAt || 0) > PUBLISHED_CACHE_TTL_MS) {
+        localStorage.removeItem(PUBLISHED_CACHE_PREFIX + date);
+        return null;
+      }
+      return obj.data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writePublishedCache(date, data) {
+    try {
+      localStorage.setItem(PUBLISHED_CACHE_PREFIX + date, JSON.stringify({ savedAt: Date.now(), data }));
+    } catch (e) {}
+  }
+
   async function loadJson(botKey, date) {
+    const cached = readPublishedCache(date);
+    if (cached) return cached;
     const name = BOTS[botKey].file;
     const file = `${name}-${date}.json`;
-    const urls = [`${DATA_BASE}/${file}`, `data/${file}`];
+    const bust = `?t=${Math.floor(Date.now() / 60000)}`;
+    const urls = [`${DATA_BASE}/${file}${bust}`, `data/${file}${bust}`];
     let lastErr;
     for (const url of urls) {
       try {
         const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error(`找不到 ${url}`);
+        if (!res.ok) throw new Error(`找不到 ${file}`);
         return await res.json();
       } catch (e) {
         lastErr = e;
@@ -278,6 +338,8 @@
       aqhi: null,
       aqhiDetail: "",
       band: aqhiBand(null),
+      warnings: [],
+      sourceNote: "",
     };
     if (!data) return empty;
 
@@ -355,7 +417,198 @@
       aqhi,
       aqhiDetail,
       band,
+      warnings: [],
+      sourceNote: "",
     };
+  }
+
+  // ---------- Live Weather & Kwun Tong AQHI Fetcher ----------
+
+  async function fetchJsonSafe(url, timeoutMs) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 8000) : null;
+    try {
+      const res = await fetch(url, {
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function loadCachedLiveWeatherFile() {
+    const bust = `?t=${Math.floor(Date.now() / 60000)}`;
+    const urls = [`${DATA_BASE}/live-weather.json${bust}`, `data/live-weather.json${bust}`];
+    for (const url of urls) {
+      const json = await fetchJsonSafe(url, 6000);
+      if (json && typeof json === "object") return json;
+    }
+    return null;
+  }
+
+  function parseHkoForecastDate(yyyymmdd) {
+    const s = String(yyyymmdd || "");
+    if (!/^\d{8}$/.test(s)) return "";
+    return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8);
+  }
+
+  function parseAqhiFromDirectApi(rows) {
+    if (!Array.isArray(rows)) return null;
+    const hit = rows.find((item) => /觀塘|Kwun Tong/i.test(String((item && (item.station || item.Station)) || "")));
+    if (!hit) return null;
+    const raw = String(hit.aqhi != null ? hit.aqhi : hit.AQHI || "").trim();
+    const plus = raw.indexOf("+") >= 0;
+    const n = clampAqhi(raw.replace(/[^\d.]/g, ""));
+    if (!n) return null;
+    return {
+      n,
+      plus,
+      risk: String(hit.health_risk || "").trim(),
+      publishedAt: String(hit.publish_date || hit.dateTime || "").trim(),
+    };
+  }
+
+  async function fetchLiveWeather() {
+    const today = todayHK();
+    const [rhr, fnd, warn, directAqhiRaw, fileSnap] = await Promise.all([
+      fetchJsonSafe(HKO_RHRREAD, 8000),
+      fetchJsonSafe(HKO_FND, 8000),
+      fetchJsonSafe(HKO_WARNSUM, 8000),
+      fetchJsonSafe(EPD_AQHI_JSON, 6000),
+      loadCachedLiveWeatherFile(),
+    ]);
+
+    let temp = null;
+    let kwunTongTemp = null;
+    let humidity = null;
+    let uvNote = "";
+    let updatedAt = "";
+    let liveSources = [];
+
+    if (rhr && typeof rhr === "object") {
+      const temps = rhr.temperature && Array.isArray(rhr.temperature.data) ? rhr.temperature.data : [];
+      const hko = temps.find((d) => /香港天文台/.test(String(d.place || ""))) || temps[0];
+      const kt = temps.find((d) => /觀塘/.test(String(d.place || "")));
+      if (hko && hko.value != null) temp = formatMeasure(hko.value);
+      if (kt && kt.value != null) kwunTongTemp = formatMeasure(kt.value);
+      const hum = rhr.humidity && Array.isArray(rhr.humidity.data) ? rhr.humidity.data[0] : null;
+      if (hum && hum.value != null) humidity = formatMeasure(hum.value);
+      const uv = rhr.uvindex && Array.isArray(rhr.uvindex.data) ? rhr.uvindex.data[0] : null;
+      if (uv && uv.value != null) uvNote = `紫外線 ${uv.value}${uv.desc ? "（" + uv.desc + "）" : ""}`;
+      if (rhr.updateTime) updatedAt = rhr.updateTime;
+      liveSources.push("天文台即時");
+    } else if (fileSnap) {
+      if (fileSnap.temperature != null) temp = formatMeasure(fileSnap.temperature);
+      if (fileSnap.kwun_tong_temperature != null) kwunTongTemp = formatMeasure(fileSnap.kwun_tong_temperature);
+      if (fileSnap.humidity != null) humidity = formatMeasure(fileSnap.humidity);
+      if (fileSnap.uv && fileSnap.uv.value != null) {
+        uvNote = `紫外線 ${fileSnap.uv.value}${fileSnap.uv.desc ? "（" + fileSnap.uv.desc + "）" : ""}`;
+      }
+      if (fileSnap.observation_updated_at) updatedAt = fileSnap.observation_updated_at;
+      liveSources.push("天文台定時");
+    }
+
+    let forecast = [];
+    if (fnd && Array.isArray(fnd.weatherForecast) && fnd.weatherForecast.length) {
+      forecast = fnd.weatherForecast
+        .slice(0, 3)
+        .map((d) => {
+          const iso = parseHkoForecastDate(d.forecastDate);
+          const diff = dayDiff(today, iso);
+          const label = diff === 0 ? "今日" : diff === 1 ? "明日" : diff === 2 ? "後日" : String(d.week || "");
+          return normalizeForecastDay({
+            date: iso,
+            label,
+            high: d.forecastMaxtemp && d.forecastMaxtemp.value,
+            low: d.forecastMintemp && d.forecastMintemp.value,
+            text: d.forecastWeather || "",
+          });
+        })
+        .filter(Boolean);
+    } else if (fileSnap && Array.isArray(fileSnap.forecast_3day)) {
+      forecast = fileSnap.forecast_3day.map(normalizeForecastDay).filter(Boolean).slice(0, 3);
+    }
+
+    let warnings = [];
+    if (warn && typeof warn === "object") {
+      warnings = Object.values(warn)
+        .filter((w) => w && typeof w === "object" && w.name)
+        .map((w) => String(w.type ? `${w.name}（${w.type}）` : w.name));
+    } else if (fileSnap && Array.isArray(fileSnap.warnings)) {
+      warnings = fileSnap.warnings.map((w) => (typeof w === "string" ? w : w && w.name)).filter(Boolean);
+    }
+
+    let aqhi = null;
+    let aqhiDetail = "";
+    const directAqhi = parseAqhiFromDirectApi(directAqhiRaw);
+    if (directAqhi) {
+      aqhi = { n: directAqhi.n, plus: directAqhi.plus };
+      aqhiDetail = directAqhi.risk ? `${directAqhi.risk} · 觀塘` : "觀塘即時";
+      liveSources.push("環保署即時");
+    } else if (fileSnap && fileSnap.aqhi && fileSnap.aqhi.value != null) {
+      const n = clampAqhi(fileSnap.aqhi.value);
+      if (n) {
+        aqhi = { n, plus: Boolean(fileSnap.aqhi.plus) };
+        const t = formatTimeHK(fileSnap.aqhi.published_at || fileSnap.fetched_at);
+        aqhiDetail = t ? `觀塘 · ${t}` : "觀塘";
+        liveSources.push("環保署定時");
+      }
+    }
+
+    if (temp == null && humidity == null && aqhi == null && !forecast.length) return null;
+
+    const tempNoteParts = [];
+    if (kwunTongTemp != null) tempNoteParts.push(`觀塘 ${kwunTongTemp}°C`);
+    else if (forecast[0] && forecast[0].text) tempNoteParts.push(shortNote(forecast[0].text, 18));
+    else tempNoteParts.push("香港天文台");
+
+    const humidityNote = uvNote || "相對濕度";
+    const timeLabel = formatTimeHK(updatedAt || (fileSnap && fileSnap.fetched_at));
+    const sourceNote =
+      (liveSources.length ? liveSources.join(" · ") : "即時天氣") +
+      (timeLabel ? ` · ${timeLabel} 更新` : "");
+
+    return {
+      metrics: {
+        temp,
+        humidity,
+        condition: tempNoteParts.join(" · "),
+        humidityNote,
+        aqhi,
+        aqhiDetail,
+        band: aqhiBand(aqhi ? aqhi.n : null),
+        warnings,
+        sourceNote,
+        isLive: true,
+      },
+      forecast,
+    };
+  }
+
+  function mergeLiveWithFallback(live, newsData) {
+    const fromNews = newsData ? extractMetrics(newsData) : null;
+    const forecastNews = newsData ? extractForecast(newsData) : [];
+    if (!live) {
+      return {
+        metrics: fromNews,
+        forecast: forecastNews,
+      };
+    }
+    const m = { ...live.metrics };
+    if (m.temp == null && fromNews && fromNews.temp != null) m.temp = fromNews.temp;
+    if (m.humidity == null && fromNews && fromNews.humidity != null) m.humidity = fromNews.humidity;
+    if (m.aqhi == null && fromNews && fromNews.aqhi != null) {
+      m.aqhi = fromNews.aqhi;
+      m.band = fromNews.band;
+      m.aqhiDetail = fromNews.aqhiDetail || "取自新聞 JSON";
+    }
+    const forecast = live.forecast && live.forecast.length ? live.forecast : forecastNews;
+    return { metrics: m, forecast };
   }
 
   function metricCard(opts) {
@@ -374,11 +627,20 @@
       </article>`;
   }
 
-  function renderMetrics(data) {
-    const m = extractMetrics(data);
+  function renderMetricsBlock(m) {
+    if (!m) return "";
     const aqhiText = m.aqhi ? String(m.aqhi.n) + (m.aqhi.plus ? "+" : "") : null;
     const aqhiClass = m.aqhi ? "metric-aqhi aqhi-" + m.band.key : "metric-aqhi";
     const aqhiNote = m.aqhiDetail || (m.aqhi ? "觀塘" : "未有觀塘 AQHI");
+    const warningsHtml =
+      m.warnings && m.warnings.length
+        ? `<div class="warning-pills" aria-label="生效天氣警告">${m.warnings
+            .map((w) => `<span class="warning-pill">⚠ ${escapeHtml(w)}</span>`)
+            .join("")}</div>`
+        : "";
+    const liveBar = m.sourceNote
+      ? `<div class="live-bar"><span class="live-status"><span class="live-dot${m.isLive ? "" : " is-fallback"}"></span>${escapeHtml(m.sourceNote)}</span></div>`
+      : "";
     return `
       <section class="metrics" aria-label="天氣同空氣質素">
         ${metricCard({
@@ -394,7 +656,7 @@
           label: "濕度",
           value: m.humidity,
           unit: m.humidity ? "%" : "",
-          note: m.humidity ? "相對濕度" : "未有濕度",
+          note: m.humidity ? (m.humidityNote || "相對濕度") : "未有濕度",
           aria: m.humidity ? "相對濕度 " + m.humidity + " %" : "未有濕度",
         })}
         ${metricCard({
@@ -406,7 +668,19 @@
           note: aqhiNote,
           aria: m.aqhi ? "觀塘空氣質素指數 " + aqhiText + "，" + m.band.label : "未有觀塘空氣質素指數",
         })}
-      </section>`;
+      </section>
+      ${warningsHtml}
+      ${liveBar}`;
+  }
+
+  function renderWeatherArea(metrics, forecast) {
+    const el = document.getElementById("weather-area");
+    if (!el) return;
+    if (!metrics && (!forecast || !forecast.length)) {
+      el.innerHTML = "";
+      return;
+    }
+    el.innerHTML = `${renderMetricsBlock(metrics)}${renderForecast(forecast)}`;
   }
 
   /** Lightweight markdown: tables, bold, links, line breaks */
@@ -628,14 +902,18 @@
     return `<section class="forecast" aria-label="三日天氣預測">${cells}</section>`;
   }
 
-  function renderReport(data, mount) {
+  function renderReport(data, mount, options) {
     const el = document.getElementById(mount);
     if (!el) return;
+    const opts = options || {};
     if (!data) {
-      el.innerHTML = `<div class="empty">呢日未有資料。</div>`;
+      el.innerHTML = `<div class="empty">呢日未有新聞摘要。</div>`;
       return;
     }
     const forecast = extractForecast(data);
+    if (opts.includeWeather !== false) {
+      renderWeatherArea(extractMetrics(data), forecast);
+    }
     const sections = (data.sections || [])
       .filter((s) => !(forecast.length && /^forecast_3day$/i.test(String(s.heading || "").trim())))
       .map(
@@ -653,8 +931,6 @@
       })
       .join("");
     el.innerHTML = `
-      ${renderMetrics(data)}
-      ${renderForecast(forecast)}
       <article class="panel">
         <h2>${escapeHtml(data.title || "")}</h2>
         <p class="meta">${escapeHtml(data.bot || "")} · ${escapeHtml(data.date || "")}</p>
@@ -664,11 +940,115 @@
       </article>`;
   }
 
+  // ---------- Manual Upload & Direct GitHub Publish ----------
+
   let localUploadSerial = 0;
   let manualToolsBound = false;
+  let currentLiveWeather = null;
   const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 
-  /** Browser-only check. Does not write the file anywhere. */
+  function getGithubToken() {
+    try {
+      return (localStorage.getItem(GH_TOKEN_KEY) || "").trim();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function saveGithubToken(token) {
+    try {
+      const clean = String(token || "").trim();
+      if (clean) localStorage.setItem(GH_TOKEN_KEY, clean);
+      else localStorage.removeItem(GH_TOKEN_KEY);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function updateTokenUi() {
+    const token = getGithubToken();
+    const stateEl = document.getElementById("gh-token-state");
+    const inputEl = document.getElementById("gh-token-input");
+    if (stateEl) stateEl.textContent = token ? "已設定 Token" : "未設定 Token";
+    if (inputEl && !token) inputEl.value = "";
+  }
+
+  function setTokenStatus(msg, kind) {
+    const el = document.getElementById("gh-token-status");
+    if (!el) return;
+    el.classList.toggle("is-ok", kind === "ok");
+    el.classList.toggle("is-err", kind === "err");
+    el.textContent = msg || "";
+  }
+
+  function utf8ToBase64(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + chunk)));
+    }
+    return btoa(binary);
+  }
+
+  async function publishNewsToGitHub(data, token) {
+    const date = data.date;
+    const filePath = `data/news-${date}.json`;
+    const apiUrl = `${GH_API_BASE}/${filePath}`;
+    const headers = {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+    };
+
+    // 1. Check if file already exists to get its SHA (required for updates)
+    let sha = null;
+    const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(REPO_BRANCH)}`, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+    });
+    if (checkRes.ok) {
+      const existing = await checkRes.json();
+      sha = existing && existing.sha ? existing.sha : null;
+    } else if (checkRes.status === 401) {
+      throw new Error("GitHub Token 無效或已過期，請重新設定 Token。");
+    } else if (checkRes.status === 403) {
+      throw new Error("權限不足：請確認 Token 已開啟 daily-dash 嘅 Contents (Read and write)。");
+    } else if (checkRes.status !== 404) {
+      throw new Error(`讀取 GitHub 檔案失敗（HTTP ${checkRes.status}）。`);
+    }
+
+    // 2. Upload formatted JSON via Contents API
+    const prettyJson = JSON.stringify(data, null, 2) + "\n";
+    const body = {
+      message: `${sha ? "update" : "add"} news-${date}.json via dashboard`,
+      content: utf8ToBase64(prettyJson),
+      branch: REPO_BRANCH,
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+
+    if (!putRes.ok) {
+      if (putRes.status === 401) throw new Error("GitHub Token 無效或已過期。");
+      if (putRes.status === 403) throw new Error("權限不足：請確認 Token 已開啟 Contents: Read and write。");
+      if (putRes.status === 409) throw new Error("檔案版本剛被更新，請再撳一次「直接發佈到網站」。");
+      let detail = "";
+      try {
+        const errObj = await putRes.json();
+        detail = errObj && errObj.message ? `（${errObj.message}）` : "";
+      } catch (e) {}
+      throw new Error(`發佈失敗（HTTP ${putRes.status}）${detail}`);
+    }
+    return { filePath, updated: Boolean(sha) };
+  }
+
   function validateNewsJson(data) {
     const errors = [];
     if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -718,14 +1098,17 @@
     return errors;
   }
 
+  /** Accepts raw JSON or AI markdown-fenced ```json ... ``` blocks. */
   function parseNewsText(text) {
-    const src = String(text || "").replace(/^\uFEFF/, "").trim();
+    let src = String(text || "").replace(/^\uFEFF/, "").trim();
     if (!src) return { error: "未有內容。" };
+    const fenced = src.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+    if (fenced) src = fenced[1].trim();
     let data;
     try {
       data = JSON.parse(src);
     } catch (e) {
-      return { error: "呢段唔係有效 JSON。" };
+      return { error: "呢段唔係有效 JSON（請檢查引號或逗號）。" };
     }
     const errors = validateNewsJson(data);
     if (errors.length) return { error: errors.join("") };
@@ -740,9 +1123,16 @@
     status.textContent = message || "";
   }
 
-  function showLocalNews(data, detail) {
+  function showLocalNews(data, detail, published) {
     try {
-      renderReport(data, "report");
+      const isToday = data.date === todayHK();
+      if (isToday && currentLiveWeather) {
+        const merged = mergeLiveWithFallback(currentLiveWeather, data);
+        renderWeatherArea(merged.metrics, merged.forecast);
+        renderReport(data, "report", { includeWeather: false });
+      } else {
+        renderReport(data, "report", { includeWeather: true });
+      }
     } catch (e) {
       setUploadStatus("顯示唔到呢份 JSON。", "err");
       return;
@@ -751,14 +1141,26 @@
     const day = data.date || "新聞";
     const banner = document.getElementById("upload-banner");
     const text = document.getElementById("upload-banner-text");
+    if (published) {
+      if (banner) banner.hidden = true;
+      setDateParam(day);
+      const picker = document.getElementById("date-picker");
+      if (picker) picker.value = day;
+      const meta = document.getElementById("page-meta");
+      if (meta) meta.textContent = `日期：${day}（香港時間）`;
+      setUploadStatus(detail || `已發佈 ${day} 至 GitHub！`, "ok");
+      const reportEl = document.getElementById("report");
+      if (reportEl && reportEl.scrollIntoView) reportEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     if (text) {
       text.textContent =
-        "而家顯示你上載嘅 " +
+        "而家預覽你貼上嘅 " +
         day +
-        "（只喺呢個瀏覽器，未寫入 GitHub，其他人睇唔到）。重新載入或轉日期會返去已發佈嘅新聞。";
+        "（只喺呢個瀏覽器，未發佈到 GitHub）。確認無誤可以撳下面「直接發佈到網站」。";
     }
     if (banner) banner.hidden = false;
-    setUploadStatus(detail || "已顯示 " + day + "。只喺呢個瀏覽器，未發佈。", "ok");
+    setUploadStatus(detail || "已預覽 " + day + "（未發佈）。", "ok");
     if (banner && banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -783,12 +1185,17 @@
     const name = file && file.name ? file.name : "檔案";
     try {
       const text = await readFileText(file);
+      const box = document.getElementById("upload-paste");
+      if (box) {
+        box.value = text;
+        box.removeAttribute("aria-invalid");
+      }
       const parsed = parseNewsText(text);
       if (parsed.error) {
         setUploadStatus(name + "：" + parsed.error, "err");
         return;
       }
-      showLocalNews(parsed.data, "已讀取 " + name + "，顯示 " + parsed.data.date + "。只喺呢個瀏覽器，未發佈。");
+      showLocalNews(parsed.data, "已讀取 " + name + "（" + parsed.data.date + "），撳「直接發佈到網站」即可更新。", false);
     } catch (e) {
       setUploadStatus(e && e.message ? e.message : "讀唔到個檔。", "err");
     }
@@ -803,7 +1210,46 @@
       return;
     }
     if (box) box.removeAttribute("aria-invalid");
-    showLocalNews(parsed.data, "已顯示 " + parsed.data.date + "。只喺呢個瀏覽器，未發佈。");
+    showLocalNews(parsed.data, "已預覽 " + parsed.data.date + "（未發佈）。", false);
+  }
+
+  async function publishPastedNews() {
+    const box = document.getElementById("upload-paste");
+    const btn = document.getElementById("upload-publish");
+    const parsed = parseNewsText(box ? box.value : "");
+    if (parsed.error) {
+      setUploadStatus(parsed.error, "err");
+      if (box) box.setAttribute("aria-invalid", "true");
+      return;
+    }
+    if (box) box.removeAttribute("aria-invalid");
+
+    const token = getGithubToken();
+    if (!token) {
+      const tokenBox = document.getElementById("gh-token-box");
+      if (tokenBox) tokenBox.open = true;
+      const tokenInput = document.getElementById("gh-token-input");
+      if (tokenInput) tokenInput.focus();
+      setUploadStatus("請先喺下面「GitHub 發佈設定」貼上 Token（只需設定一次）。", "err");
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    setUploadStatus(`發佈緊 data/news-${parsed.data.date}.json…`, "");
+    try {
+      const result = await publishNewsToGitHub(parsed.data, token);
+      writePublishedCache(parsed.data.date, parsed.data);
+      const verb = result.updated ? "已更新" : "已新增";
+      showLocalNews(
+        parsed.data,
+        `${verb} ${result.filePath}！所有裝置約 1 分鐘內同步睇到。`,
+        true
+      );
+    } catch (err) {
+      setUploadStatus(err && err.message ? err.message : "發佈失敗，請稍後再試。", "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   function templateText() {
@@ -869,9 +1315,39 @@
     const input = document.getElementById("upload-file");
     const browse = document.getElementById("upload-browse");
     const apply = document.getElementById("upload-apply");
+    const publish = document.getElementById("upload-publish");
     const paste = document.getElementById("upload-paste");
     const revert = document.getElementById("upload-revert");
     const copyBtn = document.getElementById("json-template-copy");
+    const tokenInput = document.getElementById("gh-token-input");
+    const tokenSave = document.getElementById("gh-token-save");
+    const tokenClear = document.getElementById("gh-token-clear");
+
+    updateTokenUi();
+
+    if (tokenSave && tokenInput) {
+      tokenSave.addEventListener("click", () => {
+        const val = tokenInput.value.trim();
+        if (!val) {
+          setTokenStatus("請先貼上 Token。", "err");
+          return;
+        }
+        if (saveGithubToken(val)) {
+          tokenInput.value = "";
+          updateTokenUi();
+          setTokenStatus("已儲存喺呢部瀏覽器，下次唔使再貼。", "ok");
+        } else {
+          setTokenStatus("呢部瀏覽器擋住咗本機儲存。", "err");
+        }
+      });
+    }
+    if (tokenClear) {
+      tokenClear.addEventListener("click", () => {
+        saveGithubToken("");
+        updateTokenUi();
+        setTokenStatus("已清除呢部瀏覽器嘅 Token。", "ok");
+      });
+    }
 
     if (browse && input) {
       browse.addEventListener("click", (e) => {
@@ -934,6 +1410,7 @@
       });
     }
     if (apply) apply.addEventListener("click", applyPastedNews);
+    if (publish) publish.addEventListener("click", () => { void publishPastedNews(); });
     if (paste) {
       paste.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -972,26 +1449,84 @@
     }
   }
 
+  function renderMissingNews(date, isToday) {
+    const report = document.getElementById("report");
+    if (!report) return;
+    const prevDay = shiftDate(date, -1);
+    const note = isToday
+      ? "上方天氣已即時更新；今日嘅 AI 新聞摘要未上載。"
+      : `未有 ${escapeHtml(date)} 嘅新聞摘要。`;
+    report.innerHTML = `
+      <div class="empty">
+        <p>${note}</p>
+        <div class="empty-actions">
+          <button type="button" class="manual-btn manual-btn-primary" id="open-upload-now">上載／發佈新聞 JSON</button>
+          ${prevDay ? `<button type="button" class="manual-btn" id="jump-prev-day">睇返前一日（${escapeHtml(prevDay)}）</button>` : ""}
+        </div>
+      </div>`;
+    const openBtn = document.getElementById("open-upload-now");
+    if (openBtn) {
+      openBtn.addEventListener("click", () => {
+        const box = document.getElementById("manual-upload");
+        if (box) {
+          box.open = true;
+          box.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+    const prevBtn = document.getElementById("jump-prev-day");
+    if (prevBtn && prevDay) {
+      prevBtn.addEventListener("click", () => goToDate(prevDay));
+    }
+  }
+
   async function initPage(botKey) {
     if (!BOTS[botKey]) botKey = "news";
     bindManualTools();
     const date = qs("date") || todayHK();
+    const isToday = date === todayHK();
     const serialAtStart = localUploadSerial;
     wireOpenBrowser(date);
     wireDatePicker(date);
     setDateParam(date);
     const meta = document.getElementById("page-meta");
     if (meta) meta.textContent = `日期：${date}（香港時間）`;
-    const report = document.getElementById("report");
+
+    let newsData = null;
+
+    if (isToday) {
+      // Load live weather and today's news in parallel so weather shows up even without a news JSON.
+      const livePromise = fetchLiveWeather().then((live) => {
+        if (serialAtStart !== localUploadSerial) return;
+        currentLiveWeather = live;
+        const merged = mergeLiveWithFallback(live, newsData);
+        renderWeatherArea(merged.metrics, merged.forecast);
+      });
+
+      try {
+        newsData = await loadJson(botKey, date);
+        if (serialAtStart !== localUploadSerial) return;
+        const merged = mergeLiveWithFallback(currentLiveWeather, newsData);
+        renderWeatherArea(merged.metrics, merged.forecast);
+        renderReport(newsData, "report", { includeWeather: false });
+      } catch (e) {
+        if (serialAtStart !== localUploadSerial) return;
+        renderMissingNews(date, true);
+      }
+
+      await livePromise;
+      return;
+    }
+
+    // Historical date: read weather and news from that date's archived JSON.
     try {
-      const data = await loadJson(botKey, date);
+      newsData = await loadJson(botKey, date);
       if (serialAtStart !== localUploadSerial) return;
-      renderReport(data, "report");
+      renderReport(newsData, "report", { includeWeather: true });
     } catch (e) {
       if (serialAtStart !== localUploadSerial) return;
-      if (report) {
-        report.innerHTML = `<div class="empty">未有 ${BOTS[botKey].label} ${escapeHtml(date)} 嘅檔案。<br><small>${escapeHtml(e.message)}</small></div>`;
-      }
+      renderWeatherArea(null, []);
+      renderMissingNews(date, false);
     }
   }
 
@@ -1008,6 +1543,7 @@
     extractForecast,
     renderBody,
     aqhiBand,
+    fetchLiveWeather,
   };
 })();
 
