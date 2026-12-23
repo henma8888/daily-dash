@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const OUT_PATH = "data/live-weather.json";
+const LIVE_PATH = "data/live-weather.json";
 
 const HKO_RHRREAD = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc";
 const HKO_FND = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc";
@@ -60,6 +60,17 @@ function aqhiRiskLabel(n) {
   return "嚴重";
 }
 
+function normalizeAqhiRisk(raw, n) {
+  const s = String(raw || "").trim();
+  const lower = s.toLowerCase();
+  if (lower === "low" || s === "低") return "低";
+  if (lower === "moderate" || s === "中") return "中";
+  if (lower === "high" || s === "高") return "高";
+  if (lower === "very high" || s === "甚高") return "甚高";
+  if (lower === "serious" || s === "嚴重") return "嚴重";
+  return aqhiRiskLabel(n);
+}
+
 function parseAqhiFromJson(rows) {
   if (!Array.isArray(rows)) return null;
   const row = rows.find((item) => {
@@ -75,7 +86,7 @@ function parseAqhiFromJson(rows) {
     station: "觀塘",
     value: num,
     plus,
-    risk: String(row.health_risk || aqhiRiskLabel(num)).trim(),
+    risk: normalizeAqhiRisk(row.health_risk, num),
     published_at: String(row.publish_date || row.dateTime || "").trim(),
     source_url: EPD_AQHI_JSON,
   };
@@ -106,17 +117,91 @@ function parseAqhiFromRss(xml) {
   return null;
 }
 
-function readPrevious() {
+function readJsonFile(path) {
   try {
-    return JSON.parse(readFileSync(OUT_PATH, "utf-8"));
+    return JSON.parse(readFileSync(path, "utf-8"));
   } catch {
     return null;
   }
 }
 
+function numMin(a, b) {
+  const nums = [a, b].filter((v) => typeof v === "number" && Number.isFinite(v));
+  return nums.length ? Math.min(...nums) : null;
+}
+
+function numMax(a, b) {
+  const nums = [a, b].filter((v) => typeof v === "number" && Number.isFinite(v));
+  return nums.length ? Math.max(...nums) : null;
+}
+
+function aqhiRank(a) {
+  if (!a || typeof a.value !== "number" || !Number.isFinite(a.value)) return -1;
+  return a.value + (a.plus ? 0.5 : 0);
+}
+
+function pickHigherAqhi(prevMax, current) {
+  const a = aqhiRank(prevMax);
+  const b = aqhiRank(current);
+  if (a < 0 && b < 0) return null;
+  if (b >= a && current) {
+    return {
+      station: current.station || "觀塘",
+      value: current.value,
+      plus: Boolean(current.plus),
+      risk: normalizeAqhiRisk(current.risk, current.value),
+      published_at: current.published_at || "",
+    };
+  }
+  return {
+    station: prevMax.station || "觀塘",
+    value: prevMax.value,
+    plus: Boolean(prevMax.plus),
+    risk: normalizeAqhiRisk(prevMax.risk, prevMax.value),
+    published_at: prevMax.published_at || "",
+  };
+}
+
+function mergeWarningNames(prevList, currentWarnings) {
+  const seen = new Set();
+  const out = [];
+  for (const item of Array.isArray(prevList) ? prevList : []) {
+    const name = typeof item === "string" ? item.trim() : String(item?.name || "").trim();
+    if (name && !seen.has(name)) {
+      seen.add(name);
+      out.push(name);
+    }
+  }
+  for (const item of Array.isArray(currentWarnings) ? currentWarnings : []) {
+    const name = typeof item === "string" ? item.trim() : String(item?.name || "").trim();
+    if (name && !seen.has(name)) {
+      seen.add(name);
+      out.push(name);
+    }
+  }
+  return out;
+}
+
+function writeIfChanged(path, nextObj, prevObj) {
+  const stripTime = (obj) => {
+    if (!obj) return "";
+    const { fetched_at: _omit, ...rest } = obj;
+    return JSON.stringify(rest);
+  };
+  if (stripTime(prevObj) === stripTime(nextObj)) {
+    return false;
+  }
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(nextObj, null, 2) + "\n", "utf-8");
+  return true;
+}
+
 async function main() {
-  const prev = readPrevious();
   const today = todayHK();
+  const archivePath = `data/weather-${today}.json`;
+  const prevLive = readJsonFile(LIVE_PATH);
+  const prevDaily = readJsonFile(archivePath);
+  const prevSameDay = prevDaily || (prevLive?.date === today ? prevLive : null);
 
   const [rhrRes, fndRes, warnRes, aqhiJsonRes, aqhiRssRes] = await Promise.allSettled([
     fetchJson(HKO_RHRREAD),
@@ -126,11 +211,11 @@ async function main() {
     fetchText(EPD_AQHI_RSS),
   ]);
 
-  let temperature = prev?.temperature ?? null;
-  let kwunTongTemp = prev?.kwun_tong_temperature ?? null;
-  let humidity = prev?.humidity ?? null;
-  let uv = prev?.uv ?? null;
-  let obsUpdatedAt = prev?.observation_updated_at ?? null;
+  let temperature = prevSameDay?.temperature ?? null;
+  let kwunTongTemp = prevSameDay?.kwun_tong_temperature ?? null;
+  let humidity = prevSameDay?.humidity ?? null;
+  let uv = prevSameDay?.uv ?? null;
+  let obsUpdatedAt = prevSameDay?.observation_updated_at ?? null;
 
   if (rhrRes.status === "fulfilled" && rhrRes.value) {
     const r = rhrRes.value;
@@ -148,8 +233,8 @@ async function main() {
     if (r.updateTime) obsUpdatedAt = String(r.updateTime);
   }
 
-  let forecast3 = prev?.forecast_3day ?? [];
-  let forecastUpdatedAt = prev?.forecast_updated_at ?? null;
+  let forecast3 = prevSameDay?.forecast_3day ?? [];
+  let forecastUpdatedAt = prevSameDay?.forecast_updated_at ?? null;
   if (fndRes.status === "fulfilled" && fndRes.value && Array.isArray(fndRes.value.weatherForecast)) {
     forecast3 = fndRes.value.weatherForecast.slice(0, 3).map((d) => {
       const iso = formatHkoDate(d.forecastDate);
@@ -166,7 +251,7 @@ async function main() {
     if (fndRes.value.updateTime) forecastUpdatedAt = String(fndRes.value.updateTime);
   }
 
-  let warnings = prev?.warnings ?? [];
+  let warnings = prevSameDay?.warnings ?? [];
   if (warnRes.status === "fulfilled" && warnRes.value && typeof warnRes.value === "object") {
     warnings = Object.values(warnRes.value)
       .filter((w) => w && typeof w === "object" && w.name)
@@ -177,7 +262,9 @@ async function main() {
       }));
   }
 
-  let aqhi = prev?.aqhi ?? null;
+  let aqhi = prevSameDay?.aqhi
+    ? { ...prevSameDay.aqhi, risk: normalizeAqhiRisk(prevSameDay.aqhi.risk, prevSameDay.aqhi.value) }
+    : null;
   if (aqhiJsonRes.status === "fulfilled") {
     const parsed = parseAqhiFromJson(aqhiJsonRes.value);
     if (parsed) aqhi = parsed;
@@ -187,36 +274,61 @@ async function main() {
     if (parsed) aqhi = parsed;
   }
 
-  const next = {
+  const nowIso = new Date().toISOString();
+  const nextLive = {
     date: today,
     temperature,
     kwun_tong_temperature: kwunTongTemp,
     humidity,
     uv,
-    condition: forecast3[0]?.text || prev?.condition || "",
+    condition: forecast3[0]?.text || prevSameDay?.condition || "",
     aqhi,
     warnings,
     forecast_3day: forecast3,
     observation_updated_at: obsUpdatedAt,
     forecast_updated_at: forecastUpdatedAt,
-    fetched_at: new Date().toISOString(),
+    fetched_at: nowIso,
   };
 
-  // Avoid noisy commits if data hasn't changed (compare without fetched_at)
-  const stripTime = (obj) => {
-    if (!obj) return "";
-    const { fetched_at: _omit, ...rest } = obj;
-    return JSON.stringify(rest);
+  const prevUvVal = prevDaily?.uv_max?.value ?? prevDaily?.uv?.value ?? null;
+  const curUvVal = uv?.value ?? null;
+  const uvMax = curUvVal != null && (prevUvVal == null || curUvVal >= prevUvVal) ? uv : (prevDaily?.uv_max ?? prevDaily?.uv ?? null);
+
+  const nextDaily = {
+    date: today,
+    temperature,
+    temp_min: numMin(prevDaily?.temp_min ?? prevDaily?.temperature ?? null, temperature),
+    temp_max: numMax(prevDaily?.temp_max ?? prevDaily?.temperature ?? null, temperature),
+    kwun_tong_temperature: kwunTongTemp,
+    kwun_tong_temp_min: numMin(prevDaily?.kwun_tong_temp_min ?? prevDaily?.kwun_tong_temperature ?? null, kwunTongTemp),
+    kwun_tong_temp_max: numMax(prevDaily?.kwun_tong_temp_max ?? prevDaily?.kwun_tong_temperature ?? null, kwunTongTemp),
+    humidity,
+    humidity_min: numMin(prevDaily?.humidity_min ?? prevDaily?.humidity ?? null, humidity),
+    humidity_max: numMax(prevDaily?.humidity_max ?? prevDaily?.humidity ?? null, humidity),
+    uv,
+    uv_max: uvMax,
+    condition: nextLive.condition,
+    aqhi,
+    aqhi_max: pickHigherAqhi(prevDaily?.aqhi_max ?? prevDaily?.aqhi ?? null, aqhi),
+    warnings,
+    warnings_seen: mergeWarningNames(prevDaily?.warnings_seen ?? prevDaily?.warnings ?? [], warnings),
+    forecast_3day: forecast3.length ? forecast3 : (prevDaily?.forecast_3day ?? []),
+    observation_updated_at: obsUpdatedAt,
+    forecast_updated_at: forecastUpdatedAt,
+    first_recorded_at: prevDaily?.first_recorded_at || nowIso,
+    fetched_at: nowIso,
   };
 
-  if (stripTime(prev) === stripTime(next)) {
+  const liveChanged = writeIfChanged(LIVE_PATH, nextLive, prevLive);
+  const dailyChanged = writeIfChanged(archivePath, nextDaily, prevDaily);
+
+  if (!liveChanged && !dailyChanged) {
     console.log("No weather or AQHI change; skipping file write.");
     return;
   }
-
-  mkdirSync(dirname(OUT_PATH), { recursive: true });
-  writeFileSync(OUT_PATH, JSON.stringify(next, null, 2) + "\n", "utf-8");
-  console.log(`Updated ${OUT_PATH}: temp=${temperature}°C, hum=${humidity}%, aqhi=${aqhi?.value ?? "—"}`);
+  console.log(
+    `Updated live=${liveChanged} daily(${archivePath})=${dailyChanged}: temp=${temperature}°C (${nextDaily.temp_min}–${nextDaily.temp_max}), hum=${humidity}%, aqhi=${aqhi?.value ?? "—"} (${aqhi?.risk || ""})`,
+  );
 }
 
 main().catch((err) => {
