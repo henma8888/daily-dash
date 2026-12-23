@@ -7,6 +7,8 @@
   const GH_TOKEN_KEY = "dd-gh-token";
   const PUBLISHED_CACHE_PREFIX = "dd-published-cache:";
   const PUBLISHED_CACHE_TTL_MS = 10 * 60 * 1000;
+  const WEATHER_ARCHIVE_KEY = "dd-weather-archive-v1";
+  const MAX_LOCAL_WEATHER_DAYS = 60;
 
   const HKO_RHRREAD = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc";
   const HKO_FND = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc";
@@ -312,6 +314,24 @@
     return { key: "high", label: "高" };
   }
 
+  function normalizeAqhiRisk(raw, n) {
+    const s = String(raw || "").trim();
+    const lower = s.toLowerCase();
+    if (lower === "low" || s === "低") return "低";
+    if (lower === "moderate" || s === "中") return "中";
+    if (lower === "high" || s === "高") return "高";
+    if (lower === "very high" || s === "甚高") return "甚高";
+    if (lower === "serious" || s === "嚴重") return "嚴重";
+    if (n != null && Number.isFinite(n)) {
+      if (n <= 3) return "低";
+      if (n <= 6) return "中";
+      if (n <= 7) return "高";
+      if (n <= 10) return "甚高";
+      return "嚴重";
+    }
+    return "";
+  }
+
   function optionalFields(data) {
     const f = data && data.fields && typeof data.fields === "object" ? data.fields : null;
     if (!f) return {};
@@ -468,7 +488,7 @@
     return {
       n,
       plus,
-      risk: String(hit.health_risk || "").trim(),
+      risk: normalizeAqhiRisk(hit.health_risk, n),
       publishedAt: String(hit.publish_date || hit.dateTime || "").trim(),
     };
   }
@@ -573,7 +593,7 @@
       (liveSources.length ? liveSources.join(" · ") : "即時天氣") +
       (timeLabel ? ` · ${timeLabel} 更新` : "");
 
-    return {
+    const liveResult = {
       metrics: {
         temp,
         humidity,
@@ -588,6 +608,197 @@
       },
       forecast,
     };
+    saveLocalWeatherSnapshot(today, {
+      temperature: temp != null ? Number(temp) : null,
+      kwun_tong_temperature: kwunTongTemp != null ? Number(kwunTongTemp) : null,
+      humidity: humidity != null ? Number(humidity) : null,
+      uv_note: uvNote,
+      condition: (forecast[0] && forecast[0].text) || "",
+      aqhi: aqhi
+        ? {
+            value: aqhi.n,
+            plus: Boolean(aqhi.plus),
+            risk: normalizeAqhiRisk(directAqhi ? directAqhi.risk : fileSnap && fileSnap.aqhi && fileSnap.aqhi.risk, aqhi.n),
+            published_at: (directAqhi && directAqhi.publishedAt) || (fileSnap && fileSnap.aqhi && fileSnap.aqhi.published_at) || "",
+          }
+        : null,
+      warnings,
+      forecast_3day: forecast,
+      observation_updated_at: updatedAt || new Date().toISOString(),
+    });
+    return liveResult;
+  }
+
+  function numMin(a, b) {
+    const nums = [a, b].filter((v) => typeof v === "number" && Number.isFinite(v));
+    return nums.length ? Math.min(...nums) : null;
+  }
+
+  function numMax(a, b) {
+    const nums = [a, b].filter((v) => typeof v === "number" && Number.isFinite(v));
+    return nums.length ? Math.max(...nums) : null;
+  }
+
+  function readLocalWeatherArchiveMap() {
+    try {
+      const raw = localStorage.getItem(WEATHER_ARCHIVE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveLocalWeatherSnapshot(date, snap) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || "")) || !snap) return;
+    try {
+      const map = readLocalWeatherArchiveMap();
+      const prev = map[date] || {};
+      const tVal = typeof snap.temperature === "number" && Number.isFinite(snap.temperature) ? snap.temperature : null;
+      const ktVal =
+        typeof snap.kwun_tong_temperature === "number" && Number.isFinite(snap.kwun_tong_temperature)
+          ? snap.kwun_tong_temperature
+          : null;
+      const hVal = typeof snap.humidity === "number" && Number.isFinite(snap.humidity) ? snap.humidity : null;
+
+      const prevAqhi = prev.aqhi_max || prev.aqhi || null;
+      const curAqhi = snap.aqhi || null;
+      const rank = (x) => (x && typeof x.value === "number" ? x.value + (x.plus ? 0.5 : 0) : -1);
+      const aqhiMax = rank(curAqhi) >= rank(prevAqhi) ? curAqhi : prevAqhi;
+
+      const warnSet = new Set();
+      const warningsSeen = [];
+      for (const w of [...(prev.warnings_seen || prev.warnings || []), ...(snap.warnings || [])]) {
+        const name = typeof w === "string" ? w.trim() : String((w && w.name) || "").trim();
+        if (name && !warnSet.has(name)) {
+          warnSet.add(name);
+          warningsSeen.push(name);
+        }
+      }
+
+      map[date] = {
+        date,
+        temperature: tVal != null ? tVal : (prev.temperature != null ? prev.temperature : null),
+        temp_min: numMin(prev.temp_min != null ? prev.temp_min : prev.temperature, tVal),
+        temp_max: numMax(prev.temp_max != null ? prev.temp_max : prev.temperature, tVal),
+        kwun_tong_temperature: ktVal != null ? ktVal : (prev.kwun_tong_temperature != null ? prev.kwun_tong_temperature : null),
+        kwun_tong_temp_min: numMin(prev.kwun_tong_temp_min != null ? prev.kwun_tong_temp_min : prev.kwun_tong_temperature, ktVal),
+        kwun_tong_temp_max: numMax(prev.kwun_tong_temp_max != null ? prev.kwun_tong_temp_max : prev.kwun_tong_temperature, ktVal),
+        humidity: hVal != null ? hVal : (prev.humidity != null ? prev.humidity : null),
+        humidity_min: numMin(prev.humidity_min != null ? prev.humidity_min : prev.humidity, hVal),
+        humidity_max: numMax(prev.humidity_max != null ? prev.humidity_max : prev.humidity, hVal),
+        uv_note: snap.uv_note || prev.uv_note || "",
+        condition: snap.condition || prev.condition || "",
+        aqhi: curAqhi || prev.aqhi || null,
+        aqhi_max: aqhiMax,
+        warnings_seen: warningsSeen,
+        forecast_3day: snap.forecast_3day && snap.forecast_3day.length ? snap.forecast_3day : (prev.forecast_3day || []),
+        observation_updated_at: snap.observation_updated_at || prev.observation_updated_at || new Date().toISOString(),
+        fetched_at: new Date().toISOString(),
+      };
+
+      const keys = Object.keys(map).sort();
+      while (keys.length > MAX_LOCAL_WEATHER_DAYS) {
+        delete map[keys.shift()];
+      }
+      localStorage.setItem(WEATHER_ARCHIVE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function formatRangeOrSingle(minVal, maxVal, fallback) {
+    const a = typeof minVal === "number" && Number.isFinite(minVal) ? minVal : null;
+    const b = typeof maxVal === "number" && Number.isFinite(maxVal) ? maxVal : null;
+    if (a != null && b != null) {
+      return a === b ? formatMeasure(a) : `${formatMeasure(a)}–${formatMeasure(b)}`;
+    }
+    return fallback != null ? formatMeasure(fallback) : null;
+  }
+
+  function formatArchivedWeather(record, fromLocal) {
+    if (!record || typeof record !== "object") return null;
+    const temp = formatRangeOrSingle(record.temp_min, record.temp_max, record.temperature);
+    const ktRange = formatRangeOrSingle(record.kwun_tong_temp_min, record.kwun_tong_temp_max, record.kwun_tong_temperature);
+    const humidity = formatRangeOrSingle(record.humidity_min, record.humidity_max, record.humidity);
+
+    const bestAqhi = record.aqhi_max || record.aqhi || null;
+    let aqhi = null;
+    let aqhiDetail = "";
+    if (bestAqhi && bestAqhi.value != null) {
+      const n = clampAqhi(bestAqhi.value);
+      if (n) {
+        aqhi = { n, plus: Boolean(bestAqhi.plus) };
+        const riskZh = normalizeAqhiRisk(bestAqhi.risk, n);
+        const isMax = Boolean(record.aqhi_max && record.aqhi && record.aqhi_max.value > record.aqhi.value);
+        aqhiDetail = (riskZh ? `${riskZh} · ` : "") + (isMax ? "觀塘當日最高" : "觀塘當日紀錄");
+      }
+    }
+
+    const rawWarns = Array.isArray(record.warnings_seen) && record.warnings_seen.length
+      ? record.warnings_seen
+      : (Array.isArray(record.warnings) ? record.warnings : []);
+    const warnings = rawWarns
+      .map((w) => (typeof w === "string" ? w : w && w.name))
+      .filter(Boolean);
+
+    const forecast = Array.isArray(record.forecast_3day)
+      ? record.forecast_3day.map(normalizeForecastDay).filter(Boolean).slice(0, 3)
+      : [];
+
+    if (temp == null && humidity == null && aqhi == null && !forecast.length) return null;
+
+    const uvObj = record.uv_max || record.uv || null;
+    const uvNote = record.uv_note
+      || (uvObj && uvObj.value != null ? `最高紫外線 ${uvObj.value}${uvObj.desc ? "（" + uvObj.desc + "）" : ""}` : "");
+
+    const tempNote = ktRange
+      ? `觀塘 ${ktRange}°C`
+      : (record.condition ? shortNote(record.condition, 18) : "天文台當日紀錄");
+    const timeLabel = formatTimeHK(record.observation_updated_at || record.fetched_at);
+    const prefix = fromLocal ? "本機已存當日天氣紀錄" : "天文台・環保署當日紀錄";
+    const sourceNote = timeLabel ? `${prefix}（最後更新 ${timeLabel}）` : prefix;
+
+    return {
+      fromLocal: Boolean(fromLocal),
+      metrics: {
+        temp,
+        humidity,
+        condition: tempNote,
+        humidityNote: uvNote || "當日相對濕度",
+        aqhi,
+        aqhiDetail,
+        band: aqhiBand(aqhi ? aqhi.n : null),
+        warnings,
+        sourceNote,
+        isLive: false,
+      },
+      forecast,
+    };
+  }
+
+  async function loadWeatherArchive(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return null;
+    const file = `weather-${date}.json`;
+    const bust = `?t=${Math.floor(Date.now() / 300000)}`;
+    const urls = [`${DATA_BASE}/${file}${bust}`, `data/${file}${bust}`];
+    for (const url of urls) {
+      const json = await fetchJsonSafe(url, 6000);
+      if (json && typeof json === "object") {
+        const formatted = formatArchivedWeather(json, false);
+        if (formatted) return formatted;
+      }
+    }
+    const localMap = readLocalWeatherArchiveMap();
+    if (localMap[date]) {
+      return formatArchivedWeather(localMap[date], true);
+    }
+    return null;
+  }
+
+  function hasNewsWeather(newsData) {
+    if (!newsData) return false;
+    const m = extractMetrics(newsData);
+    return m.temp != null || m.humidity != null || m.aqhi != null;
   }
 
   function mergeLiveWithFallback(live, newsData) {
@@ -945,6 +1156,7 @@
   let localUploadSerial = 0;
   let manualToolsBound = false;
   let currentLiveWeather = null;
+  let currentArchivedWeather = null;
   const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 
   function getGithubToken() {
@@ -1128,6 +1340,10 @@
       const isToday = data.date === todayHK();
       if (isToday && currentLiveWeather) {
         const merged = mergeLiveWithFallback(currentLiveWeather, data);
+        renderWeatherArea(merged.metrics, merged.forecast);
+        renderReport(data, "report", { includeWeather: false });
+      } else if (!isToday && currentArchivedWeather && !hasNewsWeather(data)) {
+        const merged = mergeLiveWithFallback(currentArchivedWeather, data);
         renderWeatherArea(merged.metrics, merged.forecast);
         renderReport(data, "report", { includeWeather: false });
       } else {
@@ -1449,13 +1665,15 @@
     }
   }
 
-  function renderMissingNews(date, isToday) {
+  function renderMissingNews(date, isToday, hasWeather) {
     const report = document.getElementById("report");
     if (!report) return;
     const prevDay = shiftDate(date, -1);
     const note = isToday
       ? "上方天氣已即時更新；今日嘅 AI 新聞摘要未上載。"
-      : `未有 ${escapeHtml(date)} 嘅新聞摘要。`;
+      : hasWeather
+        ? `上方係 ${escapeHtml(date)} 自動記低嘅天氣；呢日未有 AI 新聞摘要。`
+        : `未有 ${escapeHtml(date)} 嘅新聞摘要。`;
     report.innerHTML = `
       <div class="empty">
         <p>${note}</p>
@@ -1518,15 +1736,46 @@
       return;
     }
 
-    // Historical date: read weather and news from that date's archived JSON.
-    try {
-      newsData = await loadJson(botKey, date);
-      if (serialAtStart !== localUploadSerial) return;
+    // Historical date: load daily weather archive (GitHub weather-YYYY-MM-DD.json or local backup) + archived news JSON in parallel.
+    const [archiveRes, newsRes] = await Promise.allSettled([
+      loadWeatherArchive(date),
+      loadJson(botKey, date),
+    ]);
+    if (serialAtStart !== localUploadSerial) return;
+
+    const archivedWeather = archiveRes.status === "fulfilled" ? archiveRes.value : null;
+    currentArchivedWeather = archivedWeather;
+    newsData = newsRes.status === "fulfilled" ? newsRes.value : null;
+
+    if (archivedWeather && !archivedWeather.fromLocal) {
+      // Official daily archive file exists on GitHub: show it (falling back to newsData for any missing fields).
+      const merged = mergeLiveWithFallback(archivedWeather, newsData);
+      renderWeatherArea(merged.metrics, merged.forecast);
+      if (newsData) renderReport(newsData, "report", { includeWeather: false });
+      else renderMissingNews(date, false, true);
+      return;
+    }
+
+    if (newsData && hasNewsWeather(newsData)) {
+      // Legacy news JSON with embedded weather (e.g. older Dec 2026 files): preserve original weather.
       renderReport(newsData, "report", { includeWeather: true });
-    } catch (e) {
-      if (serialAtStart !== localUploadSerial) return;
+      return;
+    }
+
+    if (archivedWeather) {
+      // Browser-saved weather backup when GitHub archive file is not present and news JSON has no weather.
+      const merged = mergeLiveWithFallback(archivedWeather, newsData);
+      renderWeatherArea(merged.metrics, merged.forecast);
+      if (newsData) renderReport(newsData, "report", { includeWeather: false });
+      else renderMissingNews(date, false, true);
+      return;
+    }
+
+    if (newsData) {
+      renderReport(newsData, "report", { includeWeather: true });
+    } else {
       renderWeatherArea(null, []);
-      renderMissingNews(date, false);
+      renderMissingNews(date, false, false);
     }
   }
 
