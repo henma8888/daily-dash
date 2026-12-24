@@ -1,43 +1,47 @@
 {
-  "date": "2026-12-23",
-  "temperature": 21,
-  "kwun_tong_temperature": 20,
-  "humidity": 82,
-  "uv": null,
-  "condition": "大致天晴，早晚部分時間多雲。",
+  "date": "2026-12-24",
+  "temperature": 22,
+  "kwun_tong_temperature": 23,
+  "humidity": 68,
+  "uv": {
+    "value": 2,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "condition": "大致天晴。",
   "aqhi": {
     "station": "觀塘",
-    "value": 4,
+    "value": 3,
     "plus": false,
-    "risk": "中",
-    "published_at": "2026-12-23T22:30:00",
+    "risk": "低",
+    "published_at": "2026-12-24T09:30:00",
     "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
   },
   "warnings": [],
   "forecast_3day": [
     {
       "date": "2026-12-24",
-      "label": "明日",
-      "high": 23,
-      "low": 19,
-      "text": "大致天晴，早晚部分時間多雲。"
+      "label": "今日",
+      "high": 24,
+      "low": 20,
+      "text": "大致天晴。"
     },
     {
       "date": "2026-12-25",
-      "label": "後日",
+      "label": "明日",
       "high": 21,
       "low": 14,
       "text": "大致多雲，部分時間天色明朗。早上有一兩陣微雨。稍後氣溫顯著下降。"
     },
     {
       "date": "2026-12-26",
-      "label": "星期六",
+      "label": "後日",
       "high": 16,
       "low": 12,
       "text": "早晚寒冷。初時有一兩陣微雨。漸轉天晴乾燥。"
     }
   ],
-  "observation_updated_at": "2026-12-23T23:02:00+08:00",
-  "forecast_updated_at": "2026-12-23T19:50:00+08:00",
-  "fetched_at": "2026-12-23T15:33:52.189Z"
+  "observation_updated_at": "2026-12-24T10:02:00+08:00",
+  "forecast_updated_at": "2026-12-24T09:50:00+08:00",
+  "fetched_at": "2026-12-24T02:35:54.822Z"
 }
