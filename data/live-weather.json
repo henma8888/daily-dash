@@ -1,43 +1,46 @@
 {
   "date": "2026-12-25",
-  "temperature": 18,
-  "kwun_tong_temperature": 17,
-  "humidity": 79,
+  "temperature": 15,
+  "kwun_tong_temperature": 14,
+  "humidity": 68,
   "uv": {
-    "value": 0.5,
+    "value": 0,
     "desc": "低",
     "place": "京士柏"
   },
-  "condition": "大致多雲，氣溫逐步下降。早上有一兩陣微雨。下午部分時間天色明朗。",
+  "condition": "早晚寒冷。初時大致多雲，日間漸轉天晴乾燥。",
   "aqhi": {
     "station": "觀塘",
-    "value": 3,
+    "value": 2,
     "plus": false,
     "risk": "低",
-    "published_at": "2026-12-25T09:30:00",
+    "published_at": "2026-12-25T17:30:00",
     "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
   },
   "warnings": [
     {
+      "name": "寒冷天氣警告",
+      "code": "WCOLD",
+      "issueTime": "2026-12-25T16:20:00+08:00"
+    },
+    {
       "name": "強烈季候風信號",
       "code": "WMSGNL",
       "issueTime": "2026-12-25T10:00:00+08:00"
+    },
+    {
+      "name": "火災危險警告（黃色）",
+      "code": "WFIREY",
+      "issueTime": "2026-12-25T11:45:00+08:00"
     }
   ],
   "forecast_3day": [
     {
-      "date": "2026-12-25",
-      "label": "今日",
-      "high": 22,
-      "low": 14,
-      "text": "大致多雲，氣溫逐步下降。早上有一兩陣微雨。下午部分時間天色明朗。"
-    },
-    {
       "date": "2026-12-26",
       "label": "明日",
-      "high": 15,
-      "low": 12,
-      "text": "早晚寒冷。初時多雲，漸轉天晴乾燥。"
+      "high": 14,
+      "low": 11,
+      "text": "早晚寒冷。初時大致多雲，日間漸轉天晴乾燥。"
     },
     {
       "date": "2026-12-27",
@@ -45,9 +48,16 @@
       "high": 15,
       "low": 9,
       "text": "早上寒冷。天晴，日間非常乾燥。"
+    },
+    {
+      "date": "2026-12-28",
+      "label": "星期一",
+      "high": 17,
+      "low": 12,
+      "text": "初時天晴，天氣寒冷。日間乾燥。稍後漸轉多雲。"
     }
   ],
-  "observation_updated_at": "2026-12-25T10:02:00+08:00",
-  "forecast_updated_at": "2026-12-25T10:05:00+08:00",
-  "fetched_at": "2026-12-25T02:32:41.241Z"
+  "observation_updated_at": "2026-12-25T18:02:00+08:00",
+  "forecast_updated_at": "2026-12-25T16:30:00+08:00",
+  "fetched_at": "2026-12-25T10:26:03.440Z"
 }
