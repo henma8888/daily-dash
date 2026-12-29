@@ -1,53 +1,43 @@
 {
-  "date": "2026-12-29",
-  "temperature": 19,
-  "kwun_tong_temperature": 18,
-  "humidity": 66,
-  "uv": {
-    "value": 5,
-    "desc": "中等",
-    "place": "京士柏"
-  },
+  "date": "2026-12-30",
+  "temperature": 18,
+  "kwun_tong_temperature": 17,
+  "humidity": 73,
+  "uv": null,
   "condition": "部分時間有陽光。",
   "aqhi": {
     "station": "觀塘",
-    "value": 4,
+    "value": 3,
     "plus": false,
-    "risk": "中",
-    "published_at": "2026-12-29T19:30:00",
+    "risk": "低",
+    "published_at": "2026-12-30T03:30:00",
     "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
   },
-  "warnings": [
-    {
-      "name": "火災危險警告（紅色）",
-      "code": "WFIRER",
-      "issueTime": "2026-12-29T12:00:00+08:00"
-    }
-  ],
+  "warnings": [],
   "forecast_3day": [
     {
       "date": "2026-12-30",
-      "label": "明日",
+      "label": "今日",
       "high": 22,
       "low": 18,
       "text": "部分時間有陽光。"
     },
     {
       "date": "2026-12-31",
-      "label": "後日",
+      "label": "明日",
       "high": 24,
       "low": 20,
       "text": "部分時間有陽光，局部地區能見度較低。早晚有一兩陣微雨。日間溫暖。"
     },
     {
       "date": "2027-01-01",
-      "label": "星期五",
+      "label": "後日",
       "high": 21,
       "low": 16,
       "text": "大致多雲。初時有一兩陣微雨。日間短暫時間有陽光及乾燥。天氣轉涼。"
     }
   ],
-  "observation_updated_at": "2026-12-29T20:02:00+08:00",
-  "forecast_updated_at": "2026-12-29T16:30:00+08:00",
-  "fetched_at": "2026-12-29T12:36:07.311Z"
+  "observation_updated_at": "2026-12-30T04:02:00+08:00",
+  "forecast_updated_at": "2026-12-30T00:00:00+08:00",
+  "fetched_at": "2026-12-29T20:46:49.413Z"
 }
