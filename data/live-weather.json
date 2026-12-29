@@ -1,8 +1,8 @@
 {
   "date": "2026-12-29",
-  "temperature": 21,
-  "kwun_tong_temperature": 22,
-  "humidity": 47,
+  "temperature": 19,
+  "kwun_tong_temperature": 18,
+  "humidity": 66,
   "uv": {
     "value": 5,
     "desc": "中等",
@@ -11,10 +11,10 @@
   "condition": "部分時間有陽光。",
   "aqhi": {
     "station": "觀塘",
-    "value": 3,
+    "value": 4,
     "plus": false,
-    "risk": "低",
-    "published_at": "2026-12-29T11:30:00",
+    "risk": "中",
+    "published_at": "2026-12-29T19:30:00",
     "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
   },
   "warnings": [
@@ -37,7 +37,7 @@
       "label": "後日",
       "high": 24,
       "low": 20,
-      "text": "部分時間有陽光。初時能見度較低。早晚有一兩陣微雨。日間溫暖。"
+      "text": "部分時間有陽光，局部地區能見度較低。早晚有一兩陣微雨。日間溫暖。"
     },
     {
       "date": "2027-01-01",
@@ -47,7 +47,7 @@
       "text": "大致多雲。初時有一兩陣微雨。日間短暫時間有陽光及乾燥。天氣轉涼。"
     }
   ],
-  "observation_updated_at": "2026-12-29T12:02:00+08:00",
-  "forecast_updated_at": "2026-12-29T11:30:00+08:00",
-  "fetched_at": "2026-12-29T04:13:13.852Z"
+  "observation_updated_at": "2026-12-29T20:02:00+08:00",
+  "forecast_updated_at": "2026-12-29T16:30:00+08:00",
+  "fetched_at": "2026-12-29T12:36:07.311Z"
 }
