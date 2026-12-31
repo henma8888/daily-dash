@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-26",
+  "temperature": 12,
+  "temp_min": 12,
+  "temp_max": 13,
+  "kwun_tong_temperature": 11,
+  "kwun_tong_temp_min": 11,
+  "kwun_tong_temp_max": 12,
+  "humidity": 37,
+  "humidity_min": 37,
+  "humidity_max": 57,
+  "uv": {
+    "value": 0.2,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "uv_max": {
+    "value": 0.7,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "condition": "早上寒冷，漸轉天晴。天氣非常乾燥。",
+  "aqhi": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-26T16:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "aqhi_max": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-26T09:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "warnings": [
+    {
+      "name": "霜凍警告",
+      "code": "WFROST",
+      "issueTime": "2026-12-26T16:30:00+08:00"
+    },
+    {
+      "name": "寒冷天氣警告",
+      "code": "WCOLD",
+      "issueTime": "2026-12-25T16:20:00+08:00"
+    },
+    {
+      "name": "強烈季候風信號",
+      "code": "WMSGNL",
+      "issueTime": "2026-12-25T10:00:00+08:00"
+    },
+    {
+      "name": "火災危險警告（紅色）",
+      "code": "WFIRER",
+      "issueTime": "2026-12-26T06:00:00+08:00"
+    }
+  ],
+  "warnings_seen": [
+    "寒冷天氣警告",
+    "強烈季候風信號",
+    "火災危險警告（紅色）",
+    "霜凍警告"
+  ],
+  "forecast_3day": [
+    {
+      "date": "2026-12-26",
+      "label": "今日",
+      "high": 14,
+      "low": 11,
+      "text": "早晚寒冷。初時大致多雲，有一兩陣微雨，日間漸轉天晴乾燥。"
+    },
+    {
+      "date": "2026-12-27",
+      "label": "明日",
+      "high": 15,
+      "low": 9,
+      "text": "早上寒冷。天晴，日間非常乾燥。"
+    },
+    {
+      "date": "2026-12-28",
+      "label": "後日",
+      "high": 17,
+      "low": 12,
+      "text": "初時天晴，天氣寒冷。日間乾燥。稍後漸轉多雲。"
+    }
+  ],
+  "observation_updated_at": "2026-12-26T17:02:00+08:00",
+  "forecast_updated_at": "2026-12-26T16:30:00+08:00",
+  "source": "reconstructed from committed data/live-weather.json snapshots",
+  "snapshot_count": 3
+}

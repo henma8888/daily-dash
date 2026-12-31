@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-25",
+  "temperature": 15,
+  "temp_min": 15,
+  "temp_max": 22,
+  "kwun_tong_temperature": 14,
+  "kwun_tong_temp_min": 14,
+  "kwun_tong_temp_max": 21,
+  "humidity": 68,
+  "humidity_min": 68,
+  "humidity_max": 83,
+  "uv": {
+    "value": 0,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "uv_max": {
+    "value": 0.5,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "condition": "早晚寒冷。初時大致多雲，日間漸轉天晴乾燥。",
+  "aqhi": {
+    "station": "觀塘",
+    "value": 2,
+    "plus": false,
+    "risk": "低",
+    "published_at": "2026-12-25T17:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "aqhi_max": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-25T00:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "warnings": [
+    {
+      "name": "寒冷天氣警告",
+      "code": "WCOLD",
+      "issueTime": "2026-12-25T16:20:00+08:00"
+    },
+    {
+      "name": "強烈季候風信號",
+      "code": "WMSGNL",
+      "issueTime": "2026-12-25T10:00:00+08:00"
+    },
+    {
+      "name": "火災危險警告（黃色）",
+      "code": "WFIREY",
+      "issueTime": "2026-12-25T11:45:00+08:00"
+    }
+  ],
+  "warnings_seen": [
+    "強烈季候風信號",
+    "寒冷天氣警告",
+    "火災危險警告（黃色）"
+  ],
+  "forecast_3day": [
+    {
+      "date": "2026-12-25",
+      "label": "今日",
+      "high": 22,
+      "low": 14,
+      "text": "短暫時間有陽光。氣溫逐步下降。初時局部地區能見度較低，有一兩陣微雨。"
+    },
+    {
+      "date": "2026-12-26",
+      "label": "明日",
+      "high": 15,
+      "low": 12,
+      "text": "早晚寒冷。初時多雲，漸轉天晴乾燥。"
+    },
+    {
+      "date": "2026-12-27",
+      "label": "後日",
+      "high": 15,
+      "low": 9,
+      "text": "早上寒冷。天晴，日間非常乾燥。"
+    }
+  ],
+  "observation_updated_at": "2026-12-25T18:02:00+08:00",
+  "forecast_updated_at": "2026-12-25T16:30:00+08:00",
+  "source": "reconstructed from committed data/live-weather.json snapshots",
+  "snapshot_count": 3
+}

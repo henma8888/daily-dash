@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-30",
+  "temperature": 19,
+  "temp_min": 18,
+  "temp_max": 19,
+  "kwun_tong_temperature": 19,
+  "kwun_tong_temp_min": 17,
+  "kwun_tong_temp_max": 19,
+  "humidity": 84,
+  "humidity_min": 73,
+  "humidity_max": 84,
+  "uv": {
+    "value": 0.1,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "uv_max": {
+    "value": 0.9,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "condition": "短暫時間有陽光，有一兩陣雨，部分地區能見度較低。日間溫暖。",
+  "aqhi": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-30T17:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "aqhi_max": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-30T17:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "warnings": [],
+  "warnings_seen": [],
+  "forecast_3day": [
+    {
+      "date": "2026-12-30",
+      "label": "今日",
+      "high": 22,
+      "low": 18,
+      "text": "部分時間有陽光。"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "明日",
+      "high": 24,
+      "low": 20,
+      "text": "部分時間有陽光，局部地區能見度較低。早晚有一兩陣微雨。日間溫暖。"
+    },
+    {
+      "date": "2027-01-01",
+      "label": "後日",
+      "high": 21,
+      "low": 16,
+      "text": "大致多雲。初時有一兩陣微雨。日間短暫時間有陽光及乾燥。天氣轉涼。"
+    }
+  ],
+  "observation_updated_at": "2026-12-30T18:02:00+08:00",
+  "forecast_updated_at": "2026-12-30T16:30:00+08:00",
+  "source": "reconstructed from committed data/live-weather.json snapshots",
+  "snapshot_count": 3
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-23",
+  "temperature": 21,
+  "temp_min": 21,
+  "temp_max": 21,
+  "kwun_tong_temperature": 20,
+  "kwun_tong_temp_min": 20,
+  "kwun_tong_temp_max": 20,
+  "humidity": 82,
+  "humidity_min": 82,
+  "humidity_max": 82,
+  "uv": null,
+  "uv_max": null,
+  "condition": "大致天晴，早晚部分時間多雲。",
+  "aqhi": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-23T22:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "aqhi_max": {
+    "station": "觀塘",
+    "value": 4,
+    "plus": false,
+    "risk": "中",
+    "published_at": "2026-12-23T22:30:00",
+    "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
+  },
+  "warnings": [],
+  "warnings_seen": [],
+  "forecast_3day": [
+    {
+      "date": "2026-12-24",
+      "label": "明日",
+      "high": 23,
+      "low": 19,
+      "text": "大致天晴，早晚部分時間多雲。"
+    },
+    {
+      "date": "2026-12-25",
+      "label": "後日",
+      "high": 21,
+      "low": 14,
+      "text": "大致多雲，部分時間天色明朗。早上有一兩陣微雨。稍後氣溫顯著下降。"
+    },
+    {
+      "date": "2026-12-26",
+      "label": "星期六",
+      "high": 16,
+      "low": 12,
+      "text": "早晚寒冷。初時有一兩陣微雨。漸轉天晴乾燥。"
+    }
+  ],
+  "observation_updated_at": "2026-12-23T23:02:00+08:00",
+  "forecast_updated_at": "2026-12-23T19:50:00+08:00",
+  "source": "reconstructed from committed data/live-weather.json snapshots",
+  "snapshot_count": 1
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-22",
+  "temperature": 15,
+  "temp_min": 15,
+  "temp_max": 15,
+  "kwun_tong_temperature": 15,
+  "kwun_tong_temp_min": 15,
+  "kwun_tong_temp_max": 15,
+  "humidity": 67,
+  "humidity_min": 67,
+  "humidity_max": 67,
+  "uv": {
+    "value": 0.2,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "uv_max": {
+    "value": 0.2,
+    "desc": "低",
+    "place": "京士柏"
+  },
+  "condition": "大致多雲。日間短暫時間有陽光。",
+  "aqhi": {
+    "station": "觀塘",
+    "value": 3,
+    "plus": false,
+    "risk": "低",
+    "published_at": "2026-12-22T09:30:00"
+  },
+  "aqhi_max": {
+    "station": "觀塘",
+    "value": 3,
+    "plus": false,
+    "risk": "低",
+    "published_at": "2026-12-22T09:30:00"
+  },
+  "warnings": [
+    {
+      "name": "寒冷天氣警告"
+    }
+  ],
+  "warnings_seen": [
+    "寒冷天氣警告"
+  ],
+  "forecast_3day": [
+    {
+      "date": "2026-12-22",
+      "label": "今日",
+      "high": 20,
+      "low": null,
+      "text": "大致多雲。日間短暫時間有陽光，最高氣溫約 20°C。"
+    }
+  ],
+  "observation_updated_at": "2026-12-22T09:00:00+08:00",
+  "source": "morning brief brief-2026-12-22.md, 09:00 observation",
+  "snapshot_count": 1
+}
