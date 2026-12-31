@@ -1,16 +1,20 @@
 {
   "date": "2026-12-31",
-  "temperature": 20,
-  "kwun_tong_temperature": 19,
-  "humidity": 89,
-  "uv": null,
+  "temperature": 21,
+  "kwun_tong_temperature": 22,
+  "humidity": 85,
+  "uv": {
+    "value": 1,
+    "desc": "低",
+    "place": "京士柏"
+  },
   "condition": "短暫時間有陽光，有一兩陣雨，部分地區能見度較低。日間溫暖。",
   "aqhi": {
     "station": "觀塘",
-    "value": 4,
+    "value": 3,
     "plus": false,
-    "risk": "中",
-    "published_at": "2026-12-31T01:30:00",
+    "risk": "低",
+    "published_at": "2026-12-31T09:30:00",
     "source_url": "https://dashboard.data.gov.hk/api/aqhi-individual?format=json"
   },
   "warnings": [],
@@ -37,7 +41,7 @@
       "text": "短暫時間有陽光。早晚清涼。日間乾燥。"
     }
   ],
-  "observation_updated_at": "2026-12-31T02:02:00+08:00",
-  "forecast_updated_at": "2026-12-31T00:00:00+08:00",
-  "fetched_at": "2026-12-30T18:26:27.924Z"
+  "observation_updated_at": "2026-12-31T10:02:00+08:00",
+  "forecast_updated_at": "2026-12-31T07:50:00+08:00",
+  "fetched_at": "2026-12-31T02:38:48.509Z"
 }
